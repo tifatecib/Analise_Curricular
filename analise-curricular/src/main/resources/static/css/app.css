@@ -1,0 +1,801 @@
+
+/* =========================================================
+   ANÁLISE CURRICULAR — ESTILO GERAL
+   Faculdade SENAI Ítalo Bologna
+   ========================================================= */
+
+:root {
+    --senai-navy: #003865;
+    --senai-dark: #002647;
+    --senai-blue: #005ca9;
+    --senai-light: #0072ce;
+    --senai-red: #e30613;
+
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+
+    --text: #1e293b;
+    --text-muted: #64748b;
+
+    --border: #dbe3ec;
+    --border-dark: #cbd5e1;
+
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+a {
+    color: var(--senai-blue);
+}
+
+::selection {
+    background: #bfdbfe;
+    color: var(--senai-navy);
+}
+
+/* =========================================================
+   CABEÇALHO INSTITUCIONAL
+   ========================================================= */
+
+header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    color: #ffffff !important;
+    background: linear-gradient(
+        110deg,
+        #002647 0%,
+        #003865 55%,
+        #005ca9 100%
+    ) !important;
+    box-shadow: 0 4px 14px rgba(0, 38, 71, 0.20);
+}
+
+header,
+header * {
+    opacity: 1;
+}
+
+header h1,
+header h2,
+header h3,
+header p,
+header span,
+header label,
+header div {
+    color: inherit;
+}
+
+header h1 {
+    color: #ffffff !important;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+header p {
+    color: #dbeafe !important;
+}
+
+header label {
+    color: #dbeafe !important;
+}
+
+header .text-white,
+header .text-blue-100,
+header .text-blue-200,
+header .text-sky-100,
+header .text-sky-300 {
+    color: #ffffff !important;
+}
+
+header .text-slate-600 {
+    color: #475569 !important;
+}
+
+/* Logo institucional */
+
+header .bg-white {
+    background: #ffffff !important;
+}
+
+header .bg-white span {
+    color: var(--senai-navy) !important;
+}
+
+/* Área dos controles do cabeçalho */
+
+header .bg-senai-dark\/60,
+header .bg-senai-dark\/70 {
+    background: rgba(0, 25, 48, 0.58) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Campos do cabeçalho */
+
+header input,
+header select {
+    color: var(--senai-navy) !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 7px;
+}
+
+header input:focus,
+header select:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+/* Botões do cabeçalho */
+
+header button {
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+header button:hover {
+    filter: brightness(1.08);
+}
+
+header button:active {
+    transform: translateY(1px);
+}
+
+/* Barra de protocolos */
+
+#saved-protocols-select {
+    min-width: 150px;
+    max-width: 320px;
+}
+
+/* Indicador de salvamento */
+
+#autosave-status-badge {
+    white-space: nowrap;
+}
+
+/* =========================================================
+   NAVEGAÇÃO DAS QUATRO ETAPAS
+   ========================================================= */
+
+.step-btn {
+    min-height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 12px !important;
+    transition: all 0.2s ease;
+}
+
+.step-btn:not(.bg-white) {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #e2e8f0 !important;
+}
+
+.step-btn:not(.bg-white):hover {
+    background: rgba(255, 255, 255, 0.20) !important;
+}
+
+.step-btn.bg-white {
+    background: #ffffff !important;
+    color: var(--senai-navy) !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.step-btn.bg-white * {
+    color: inherit;
+}
+
+.step-btn span {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================= */
+
+main {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.step-panel {
+    width: 100%;
+}
+
+.step-panel.hidden {
+    display: none !important;
+}
+
+/* Cartões principais */
+
+main .bg-white {
+    background-color: var(--surface) !important;
+}
+
+main .rounded-2xl,
+main .rounded-xl {
+    border-radius: var(--radius);
+}
+
+main .shadow-sm {
+    box-shadow: var(--shadow);
+}
+
+main .border-slate-200 {
+    border-color: var(--border) !important;
+}
+
+/* Títulos */
+
+main h1,
+main h2,
+main h3,
+main h4 {
+    color: var(--senai-navy);
+    line-height: 1.35;
+}
+
+main h2 {
+    font-weight: 750;
+}
+
+main h3 {
+    font-weight: 700;
+}
+
+/* Textos secundários */
+
+main .text-slate-500 {
+    color: var(--text-muted) !important;
+}
+
+main .text-slate-600 {
+    color: #475569 !important;
+}
+
+main .text-slate-700 {
+    color: #334155 !important;
+}
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+
+button {
+    border-radius: 8px;
+    transition: all 0.18s ease;
+}
+
+main button:hover {
+    filter: brightness(0.96);
+}
+
+main button:active {
+    transform: translateY(1px);
+}
+
+main button:focus-visible {
+    outline: 3px solid rgba(0, 92, 169, 0.25);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   CAMPOS DE FORMULÁRIO
+   ========================================================= */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+    max-width: 100%;
+    color: #1e293b;
+    background-color: #ffffff;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--senai-blue) !important;
+    box-shadow: 0 0 0 3px rgba(0, 92, 169, 0.12);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--senai-blue);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* =========================================================
+   TABELAS
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+    background: #ffffff;
+}
+
+thead th {
+    padding: 12px 14px;
+    background: var(--senai-navy);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+    letter-spacing: 0.035em;
+}
+
+tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Tabelas com cabeçalho escuro */
+
+thead .bg-slate-800 {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   MATRIZ CURRICULAR
+   ========================================================= */
+
+#ppc-heading {
+    color: var(--senai-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#ppc-subheading {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+#ppc-hours-badge {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    background: #eaf3fc !important;
+    color: var(--senai-blue) !important;
+    border: 1px solid #c6def5 !important;
+}
+
+#ppc-table-body td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+#ppc-table-body tr:hover {
+    background: #f1f7fd;
+}
+
+#ppc-table-body td button {
+    white-space: nowrap;
+}
+
+/* Descrição das ementas */
+
+#ppc-table-body td p {
+    line-height: 1.55;
+}
+
+/* =========================================================
+   ÁREA DE ANEXOS
+   ========================================================= */
+
+#file-drop-zone {
+    border: 2px dashed #93b9dc !important;
+    background: #f0f7ff !important;
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+#file-drop-zone:hover {
+    border-color: var(--senai-blue) !important;
+    background: #e6f2ff !important;
+}
+
+#file-drop-zone p {
+    color: var(--senai-navy);
+}
+
+#attached-files-list {
+    color: var(--text);
+}
+
+/* =========================================================
+   MODAIS
+   ========================================================= */
+
+.fixed.inset-0 {
+    z-index: 100;
+}
+
+[role="dialog"],
+.modal,
+[id*="modal"] {
+    color: var(--text);
+}
+
+[id*="modal"] h2,
+[id*="modal"] h3 {
+    color: var(--senai-navy);
+}
+
+/* Fundo dos modais */
+
+.backdrop-blur-xs,
+.backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+}
+
+/* =========================================================
+   NOTIFICAÇÕES
+   ========================================================= */
+
+#toast-container {
+    z-index: 200;
+}
+
+#toast-container > div {
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+}
+
+/* =========================================================
+   BADGES E INDICADORES
+   ========================================================= */
+
+.badge,
+[class*="rounded-full"] {
+    font-weight: 600;
+}
+
+.text-emerald-700 {
+    color: #047857 !important;
+}
+
+.text-red-700 {
+    color: #b91c1c !important;
+}
+
+.text-amber-700 {
+    color: #b45309 !important;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--senai-blue);
+}
+
+/* =========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    main {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 17px;
+    }
+
+    #ppc-heading {
+        font-size: 17px;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVIDADE — CELULARES
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    body {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    header > div {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    header h1 {
+        font-size: 15px;
+    }
+
+    header p {
+        font-size: 11px;
+    }
+
+    header .flex-wrap {
+        gap: 8px;
+    }
+
+    .step-btn {
+        min-height: 52px;
+        padding: 9px 12px;
+    }
+
+    main .p-6 {
+        padding: 16px;
+    }
+
+    main h2 {
+        font-size: 17px;
+    }
+
+    #ppc-heading {
+        font-size: 16px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+
+    #toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+    }
+
+}
+
+/* =========================================================
+   IMPRESSÃO
+   ========================================================= */
+
+@media print {
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+    }
+
+    header,
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    main {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .step-panel.hidden {
+        display: none !important;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 7px !important;
+        font-size: 8.5pt !important;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    .page-break-before {
+        page-break-before: always;
+    }
+
+}
+
+
+/* =========================================================
+   BOTÕES DE AÇÃO PRINCIPAIS
+   ========================================================= */
+
+/* Executar Análise de Aproveitamento */
+main button[onclick*="executeCurricularAnalysis"] {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 1px solid #b91c1c !important;
+    box-shadow: 0 3px 7px rgba(220, 38, 38, 0.20) !important;
+}
+
+main button[onclick*="executeCurricularAnalysis"]:hover {
+    background-color: #b91c1c !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.30) !important;
+}
+
+/* Imprimir / PDF Oficial */
+main button[onclick*="printOfficialPDF"] {
+    background-color: #003865 !important;
+    color: #ffffff !important;
+    border: 1px solid #002647 !important;
+    box-shadow: 0 3px 7px rgba(0, 56, 101, 0.20) !important;
+}
+
+main button[onclick*="printOfficialPDF"]:hover {
+    background-color: #002647 !important;
+    box-shadow: 0 4px 12px rgba(0, 38, 71, 0.30) !important;
+}
+
+/* Extrair Disciplinas do Texto */
+main button[onclick*="parseTranscriptText"] {
+    background-color: #005ca9 !important;
+    color: #ffffff !important;
+    border: 1px solid #004b8a !important;
+    box-shadow: 0 3px 7px rgba(0, 92, 169, 0.18) !important;
+}
+
+main button[onclick*="parseTranscriptText"]:hover {
+    background-color: #003865 !important;
+    box-shadow: 0 4px 12px rgba(0, 56, 101, 0.25) !important;
+}
+
+/* Ir para Confronto Lado a Lado */
+main button[onclick*="switchStep(3)"] {
+    background-color: #005ca9 !important;
+    color: #ffffff !important;
+    border: 1px solid #004b8a !important;
+    box-shadow: 0 3px 7px rgba(0, 92, 169, 0.18) !important;
+}
+
+main button[onclick*="switchStep(3)"]:hover {
+    background-color: #003865 !important;
+}
+
+/* Avançar para Etapa 2 */
+main button[onclick*="switchStep(2)"] {
+    background-color: #005ca9 !important;
+    color: #ffffff !important;
+    border: 1px solid #004b8a !important;
+    box-shadow: 0 3px 7px rgba(0, 92, 169, 0.18) !important;
+}
+
+main button[onclick*="switchStep(2)"]:hover {
+    background-color: #003865 !important;
+}
+
+/* Aparência comum dos botões */
+main button[onclick*="executeCurricularAnalysis"],
+main button[onclick*="printOfficialPDF"],
+main button[onclick*="parseTranscriptText"],
+main button[onclick*="switchStep(2)"],
+main button[onclick*="switchStep(3)"] {
+    font-weight: 700 !important;
+    transition: background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease !important;
+}
+
+main button[onclick*="executeCurricularAnalysis"] i,
+main button[onclick*="printOfficialPDF"] i,
+main button[onclick*="parseTranscriptText"] i,
+main button[onclick*="switchStep(2)"] i,
+main button[onclick*="switchStep(3)"] i {
+    color: #ffffff !important;
+}
+main button[onclick="goToStep3()"] {
+    background-color: #005ca9 !important;
+    color: #ffffff !important;
+}
+
+main button[onclick="goToStep3()"]:hover {
+    background-color: #003865 !important;
+}

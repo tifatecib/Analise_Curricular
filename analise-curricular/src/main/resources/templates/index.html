@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Faculdade SENAI Ítalo Bologna — Análise Curricular &amp; Aproveitamento de Estudos</title>
+
+    <!-- Configuração Tailwind CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        senai: {
+                            navy: '#003865',
+                            blue: '#005CA9',
+                            dark: '#002647',
+                            light: '#0072CE',
+                            accent: '#E30613',
+                            sky: '#EBF4FC',
+                            slate: '#F3F6FA'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin=""/>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    />
+
+    <!-- PDF.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Mammoth.js CDN (DOCX) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <!-- SheetJS (XLSX) CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- jsPDF + AutoTable CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- CSS personalizado -->
+    <link href="/css/app.css" th:href="@{/css/app.css}" rel="stylesheet"/>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div
+        class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md no-print"
+        id="toast-container"
+    ></div>
+
+    <!-- =======================================================================
+         INSTITUTIONAL HEADER & STEP NAVIGATION
+    ======================================================================== -->
+    <header class="bg-gradient-to-r from-senai-dark via-senai-navy to-senai-blue text-white shadow-lg no-print">
+
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4">
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+                <!-- Brand & Title -->
+                <div class="flex items-center gap-3.5">
+
+                    <div class="bg-white px-3.5 py-2 rounded-xl shadow-md flex flex-col items-center justify-center border-b-4 border-senai-accent shrink-0">
+                        <span class="text-senai-navy font-extrabold text-xl tracking-tight leading-none">
+                            SENAI
+                        </span>
+                        <span class="text-[9px] font-bold tracking-widest text-slate-600 uppercase mt-0.5">
+                            ÍTALO BOLOGNA
+                        </span>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg xl:text-xl font-bold tracking-tight">
+                                Faculdade SENAI Ítalo Bologna — Análise Curricular &amp; Aproveitamento de Estudos (Engenharia Mecânica)
+                            </h1>
+                        </div>
+
+                        <p class="text-xs text-blue-100 mt-0.5">
+                            Avaliação de Compatibilidade Programática (≥75%), Suficiência de Carga Horária (≥75%), Junção de Disciplinas e Confronto Lado a Lado
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Global PPC Selector & Criteria Controls -->
+                <div class="bg-senai-dark/60 p-3 rounded-xl border border-white/15 space-y-2.5">
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <label
+                            class="text-[11px] font-bold uppercase tracking-wider text-blue-200 whitespace-nowrap"
+                            for="global-ppc-select"
+                        >
+                            <i class="fa-solid fa-graduation-cap mr-1"></i>
+                            Matriz PPC:
+                        </label>
+
+                        <select
+                            class="bg-white text-senai-navy font-bold text-xs sm:text-sm rounded-lg px-3 py-2 focus:outline-none min-w-0 flex-1"
+                            id="global-ppc-select"
+                            onchange="handlePPCChange()"
+                        >
+                            <option value="2025">PPC Engenharia Mecânica 2025</option>
+                            <option value="2019">PPC Engenharia Mecânica 2019</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg shadow-sm transition inline-flex items-center gap-2 whitespace-nowrap"
+                            onclick="openAddPPCModal()"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar PPC
+                        </button>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1.5 rounded-lg">
+                            <span class="text-[11px] text-blue-100 whitespace-nowrap">
+                                Mín. Conhecimentos:
+                            </span>
+
+                            <input
+                                class="w-12 text-center font-bold text-senai-navy bg-white rounded py-0.5 text-xs"
+                                id="min-knowledge-pct"
+                                max="100"
+                                min="50"
+                                onchange="invalidateCurricularAnalysis()"
+                                type="number"
+                                value="75"
+                            />
+
+                            <span class="text-xs font-bold">%</span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1.5 rounded-lg">
+                            <span class="text-[11px] text-blue-100 whitespace-nowrap">
+                                Mín. Carga Horária:
+                            </span>
+
+                            <input
+                                class="w-12 text-center font-bold text-senai-navy bg-white rounded py-0.5 text-xs"
+                                id="min-ch-pct"
+                                max="100"
+                                min="50"
+                                onchange="invalidateCurricularAnalysis()"
+                                type="number"
+                                value="75"
+                            />
+
+                            <span class="text-xs font-bold">%</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Protocol Session & Auto-Save Bar -->
+            <div class="mt-3 bg-senai-dark/70 border border-white/15 rounded-xl px-3.5 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <form
+                        id="search-protocol-form"
+                        method="get"
+                        action="/api/protocolos"
+                        onsubmit="searchProtocolByNumber(event)"
+                        class="flex flex-wrap items-center gap-1.5"
+                    >
+                        <label
+                            for="search-protocol-input"
+                            class="text-[11px] font-bold uppercase tracking-wider text-blue-200 flex items-center gap-1.5"
+                        >
+                            <i class="fa-solid fa-magnifying-glass text-amber-300"></i>
+                            Buscar protocolo:
+                        </label>
+
+                        <input
+                            id="search-protocol-input"
+                            name="numero"
+                            type="search"
+                            required
+                            placeholder="Digite o nº do protocolo"
+                            class="bg-white text-senai-navy font-bold text-xs rounded-lg px-3 py-1.5 w-48 focus:outline-none"
+                        />
+
+                        <button
+                            type="submit"
+                            class="bg-senai-light hover:bg-blue-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                        >
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Buscar
+                        </button>
+                    </form>
+
+                    <button
+                        class="bg-senai-light hover:bg-blue-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+                        onclick="createNewProtocolWorkspace()"
+                        title="Iniciar um novo protocolo em branco sem perder os protocolos já salvos"
+                    >
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        Novo Protocolo
+                    </button>
+
+                    <button
+                        class="bg-white/15 hover:bg-white/25 text-blue-100 font-semibold text-xs px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                        onclick="openAuditLogModal()"
+                        title="Visualizar trilha de auditoria e histórico de alterações do protocolo"
+                    >
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Histórico (<span id="audit-log-count">0</span>)
+                    </button>
+
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 justify-between md:justify-end">
+
+                    <span
+                        class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-amber-500/20 text-amber-100 border border-amber-400/30 px-2.5 py-1 rounded-lg"
+                        id="autosave-status-badge"
+                    >
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Alterações ainda não salvas
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- 4-Step Progress Navigation Bar -->
+            <nav class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+
+                <button
+                    class="step-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left transition bg-white text-senai-navy shadow-md font-bold"
+                    id="step-btn-1"
+                    onclick="switchStep(1)"
+                >
+                    <span class="w-7 h-7 rounded-full bg-senai-blue text-white flex items-center justify-center text-xs font-extrabold shrink-0">
+                        1
+                    </span>
+
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm truncate">Matriz Curricular</div>
+                        <div class="text-[11px] font-normal opacity-80 truncate" id="step1-sub">
+                            PPC 2025 (3.960h)
+                        </div>
+                    </div>
+                </button>
+
+                <button
+                    class="step-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left transition bg-white/10 text-blue-100 hover:bg-white/20 font-semibold"
+                    id="step-btn-2"
+                    onclick="switchStep(2)"
+                >
+                    <span class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-extrabold shrink-0">
+                        2
+                    </span>
+
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm truncate">Documentos &amp; Histórico</div>
+                        <div class="text-[11px] font-normal opacity-80 truncate" id="step2-sub">
+                            0 disciplinas carregadas
+                        </div>
+                    </div>
+                </button>
+
+                <button
+                    class="step-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left transition bg-white/10 text-blue-100 hover:bg-white/20 font-semibold"
+                    id="step-btn-3"
+                    onclick="switchStep(3)"
+                >
+                    <span class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-extrabold shrink-0">
+                        3
+                    </span>
+
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm truncate">Confronto Lado a Lado</div>
+                        <div class="text-[11px] font-normal opacity-80 truncate" id="step3-sub">
+                            Remanejar conhecimentos
+                        </div>
+                    </div>
+                </button>
+
+                <button
+                    class="step-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left transition bg-white/10 text-blue-100 hover:bg-white/20 font-semibold"
+                    id="step-btn-4"
+                    onclick="switchStep(4)"
+                >
+                    <span class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-extrabold shrink-0">
+                        4
+                    </span>
+
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm truncate">Parecer &amp; Exportação</div>
+                        <div class="text-[11px] font-normal opacity-80 truncate" id="step4-sub">
+                            Excel, CSV e PDF Oficial
+                        </div>
+                    </div>
+                </button>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Official Print Header -->
+    <div class="hidden print-only border-b-2 border-senai-navy pb-4 mb-5">
+
+        <div class="flex justify-between items-start">
+
+            <div>
+                <div class="text-xl font-extrabold text-senai-navy">
+                    SENAI | Faculdade SENAI Ítalo Bologna
+                </div>
+
+                <div class="text-sm font-bold text-slate-700">
+                    Coordenação do Curso de Bacharelado em Engenharia Mecânica
+                </div>
+
+                <div class="text-xs text-slate-500">
+                    Parecer Técnico Oficial de Análise Curricular e Aproveitamento de Estudos
+                </div>
+            </div>
+
+            <div class="text-right text-xs text-slate-600">
+                <div class="font-semibold" id="print-date"></div>
+                <div class="font-bold text-senai-navy mt-1" id="print-protocolo"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MAIN CONTENT WORKSPACE
+    ======================================================================== -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 print-container">
+
+        <!-- =====================================================================
+             ETAPA 1: MATRIZ CURRICULAR OFICIAL
+        ====================================================================== -->
+        <section class="step-panel space-y-5" id="panel-step-1">
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+
+                    <div>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h2 class="text-xl font-bold text-senai-navy" id="ppc-heading">
+                                Matriz Curricular Oficial — PPC Engenharia Mecânica 2025
+                            </h2>
+
+                            <span
+                                class="bg-senai-sky text-senai-blue text-xs font-extrabold px-3 py-1 rounded-full border border-senai-blue/20"
+                                id="ppc-hours-badge"
+                            >
+                                3.960h • 62 UCs
+                            </span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1" id="ppc-subheading">
+                            Estrutura curricular organizada por semestres/módulos com ementa granular de tópicos de conhecimentos para confronto direto.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+
+                            <input
+                                class="pl-8 pr-4 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue w-64"
+                                id="ppc-search-input"
+                                onkeyup="renderPPCTable()"
+                                placeholder="Buscar código, disciplina ou tópico..."
+                                type="text"
+                            />
+                        </div>
+
+                        <select
+                            class="px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-senai-blue"
+                            id="ppc-semester-filter"
+                            onchange="renderPPCTable()"
+                        >
+                            <option value="ALL">Todos os Semestres/Módulos</option>
+                        </select>
+
+                        <button
+                            class="bg-senai-blue hover:bg-senai-navy text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="switchStep(2)"
+                            style="margin-left:auto"
+                        >
+                            Avançar para Etapa 2
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- PPC Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse">
+
+                        <thead>
+                            <tr class="bg-senai-navy text-white text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4 font-semibold w-28">Código</th>
+                                <th class="py-3 px-4 font-semibold w-32">Etapa</th>
+                                <th class="py-3 px-4 font-semibold w-64">Unidade Curricular (Ítalo Bologna)</th>
+                                <th class="py-3 px-4 font-semibold text-center w-24">CH Oficial</th>
+                                <th class="py-3 px-4 font-semibold">Conhecimentos / Tópicos da Ementa Oficial</th>
+                                <th class="py-3 px-4 font-semibold text-center w-28">Detalhes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody
+                            class="divide-y divide-slate-200 text-xs sm:text-sm"
+                            id="ppc-table-body"
+                        ></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ETAPA 2: DOCUMENTOS E HISTÓRICO
+        ====================================================================== -->
+        <section class="step-panel hidden space-y-5" id="panel-step-2">
+
+            <!-- Student Identification Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+
+                    <div>
+                        <h2 class="text-lg font-bold text-senai-navy flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-senai-blue"></i>
+                            Dados do Aluno Transferido e Instituição de Origem
+                        </h2>
+
+                        <p class="text-xs text-slate-500">
+                            Preencha os dados do requerente ou carregue o caso exemplo completo para demonstração imediata.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <button
+                            class="bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="loadRealisticExample()"
+                        >
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Carregar exemplo
+                        </button>
+
+                        <button
+                            class="bg-senai-blue hover:bg-senai-navy text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="goToStep3()"
+                        >
+                            <i class="fa-solid fa-arrow-right"></i>
+                            Avançar para a Etapa 3
+                        </button>
+
+                        <button
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5"
+                            onclick="clearAllStudentData()"
+                        >
+                            <i class="fa-solid fa-trash-can"></i>
+                            Limpar Dados
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Nome Completo do Aluno *
+                        </label>
+
+                        <input
+                            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="student-name"
+                            oninput="handleStudentFieldEdit('Nome do Aluno')"
+                            placeholder="Ex: Rafael Augusto Mendes Silva"
+                            type="text"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Instituição de Ensino de Origem (IES) *
+                        </label>
+
+                        <input
+                            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="student-ies"
+                            oninput="handleStudentFieldEdit('IES de Origem')"
+                            placeholder="Ex: Universidade Federal de Goiás (UFG)"
+                            type="text"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Curso de Origem *
+                        </label>
+
+                        <input
+                            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="student-course"
+                            oninput="handleStudentFieldEdit('Curso de Origem')"
+                            placeholder="Ex: Engenharia Mecânica / Civil"
+                            type="text"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Nº Protocolo Acadêmico *
+                        </label>
+
+                        <input
+                            class="w-full px-3.5 py-2 text-sm font-mono font-bold text-senai-navy bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="student-protocol"
+                            onchange="handleProtocolNumberChange()"
+                            type="text"
+                            value=""
+                            required
+                        />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Document Upload & Text Extraction -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                <!-- Drag & Drop Zone -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+
+                    <div>
+                        <h3 class="text-base font-bold text-senai-navy flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-cloud-arrow-up text-senai-blue"></i>
+                            Anexar Histórico Escolar e Planos de Ensino
+                        </h3>
+
+                        <p class="text-xs text-slate-500 mb-4">
+                            Leitura local no navegador para arquivos
+                            <strong>PDF</strong> (PDF.js),
+                            <strong>DOCX</strong> (Mammoth.js),
+                            <strong>CSV</strong>,
+                            <strong>JSON</strong> e
+                            <strong>TXT</strong>.
+                        </p>
+
+                        <div
+                            class="border-2 border-dashed border-senai-blue/40 hover:border-senai-blue bg-senai-sky/50 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center min-h-[185px]"
+                            id="file-drop-zone"
+                        >
+                            <div class="w-12 h-12 rounded-full bg-senai-blue/10 text-senai-blue flex items-center justify-center text-xl mb-2.5">
+                                <i class="fa-solid fa-file-arrow-up"></i>
+                            </div>
+
+                            <p class="text-sm font-bold text-senai-navy">
+                                Arraste e solte os documentos aqui ou clique para selecionar
+                            </p>
+
+                            <p class="text-xs text-slate-500 mt-1">
+                                Formatos suportados: .pdf, .docx, .csv, .json, .txt
+                            </p>
+
+                            <input
+                                accept=".pdf,.docx,.csv,.json,.txt"
+                                class="hidden"
+                                id="student-file-input"
+                                multiple=""
+                                type="file"
+                            />
+                        </div>
+
+                        <div class="mt-3 space-y-2" id="attached-files-list"></div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+
+                        <span>
+                            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>
+                            Extração 100% local e segura
+                        </span>
+
+                        <button
+                            class="text-senai-blue hover:underline font-semibold"
+                            onclick="downloadSampleCSV()"
+                        >
+                            <i class="fa-solid fa-download mr-1"></i>
+                            Baixar Planilha Modelo (.csv)
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Paste Text & Smart Parser -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+
+                    <div>
+                        <h3 class="text-base font-bold text-senai-navy flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-paste text-senai-blue"></i>
+                            Colar Texto do Histórico / Ementas
+                        </h3>
+
+                        <p class="text-xs text-slate-500 mb-3">
+                            Cole o texto do histórico escolar ou ementário. O leitor identifica notas, situação (Aprovado, Retido/Reprovado, Cursando, Aproveitamento) e conhecimentos.
+                        </p>
+
+                        <textarea
+                            class="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue bg-slate-50"
+                            id="raw-transcript-textarea"
+                            placeholder="Exemplo de formato estruturado:
+Disciplina: Cálculo Diferencial e Integral I | CH: 60h | Nota: 8.5 | Situação: Aprovado
+Ementa: Funções reais de uma variável. Limites e continuidade. Derivadas e regras de derivação. Aplicações de derivadas e otimização.
+
+Disciplina: Resistência dos Materiais I | CH: 60h | Nota: 4.2 | Situação: Retido / Reprovado
+Ementa: Tensão e deformação normal e cisalhante. Carregamento axial e torção."
+                            rows="7"
+                        ></textarea>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+
+                        <button
+                            class="bg-senai-blue hover:bg-senai-navy text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="parseTranscriptText()"
+                        >
+                            <i class="fa-solid fa-gears"></i>
+                            Extrair Disciplinas do Texto
+                        </button>
+
+                        <button
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="openStudentCourseModal()"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar Disciplina Manualmente
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Triagem Table of Student Courses -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-senai-navy flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-senai-blue"></i>
+                            Triagem de Disciplinas Cursadas na IES de Origem
+                        </h3>
+
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Regra normativa: Apenas disciplinas com situação
+                            <strong>Aprovado</strong> ou <strong>Aproveitamento</strong>
+                            são elegíveis. Disciplinas com status
+                            <strong>Retido / Reprovado</strong> ou <strong>Cursando</strong>
+                            são automaticamente bloqueadas.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse">
+
+                        <thead>
+                            <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4 font-semibold">Disciplina de Origem</th>
+                                <th class="py-3 px-4 font-semibold w-44">IES de Origem</th>
+                                <th class="py-3 px-4 font-semibold text-center w-20">CH</th>
+                                <th class="py-3 px-4 font-semibold text-center w-24">Nota</th>
+                                <th class="py-3 px-4 font-semibold text-center w-44">Situação / Elegibilidade</th>
+                                <th class="py-3 px-4 font-semibold">Ementa / Conhecimentos Cursados</th>
+                                <th class="py-3 px-4 font-semibold text-center w-24">Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm" id="student-courses-tbody">
+                            <tr>
+                                <td class="py-8 text-center text-slate-400" colspan="7">
+                                    Nenhuma disciplina cadastrada. Anexe documentos, cole o texto ou clique em
+                                    <strong>"Carregar exemplo"</strong>.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             ETAPA 3: CONFRONTO LADO A LADO & REMANEJAMENTO
+        ====================================================================== -->
+        <section class="step-panel hidden space-y-4" id="panel-step-3">
+
+            <!-- Top Action & Persistence Info Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+
+                <div class="flex items-start sm:items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-senai-navy flex items-center gap-2 flex-wrap">
+                            Mesa de Confronto Lado a Lado &amp; Remanejamento de Conhecimentos
+
+                            <span
+                                class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-amber-300"
+                                id="manual-lock-counter"
+                            >
+                                <i class="fa-solid fa-lock mr-1"></i>
+                                0 ajustes manuais salvos
+                            </span>
+                        </h2>
+
+                        <p class="text-xs text-slate-500">
+                            Agrupe 2+ disciplinas aprovadas, arraste (Drag &amp; Drop) ou remaneje tópicos de conhecimento entre colunas e valide itens. Todas as movimentações manuais ficam <strong>travadas e preservadas</strong> ao executar a análise.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-row flex-wrap items-center gap-2 lg:flex-nowrap">
+
+                    <button
+                        class="bg-senai-accent hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2"
+                        onclick="executeCurricularAnalysis(false)"
+                    >
+                        <i class="fa-solid fa-bolt"></i>
+                        Executar Análise de Aproveitamento
+                    </button>
+
+                    <button
+                        class="bg-senai-blue hover:bg-senai-navy text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                        onclick="switchStep(4)"
+                        style="background-color:#005ca9;color:#fff;border:1px solid #004b8a"
+                    >
+                        <i class="fa-solid fa-arrow-right"></i>
+                        Avançar para a Etapa 4
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- 3-Column Interactive Workbench -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+                <!-- COLUMN 1: LISTA DE UCs DO PPC -->
+                <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col max-h-[820px]">
+
+                    <div class="p-3.5 border-b border-slate-200 bg-slate-800 text-white rounded-t-2xl ppc-column-header">
+
+                        <div class="text-xs font-bold uppercase tracking-wider flex items-center justify-between">
+                            <span>1. Unidades Curriculares PPC</span>
+                            <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]" id="col1-ppc-badge">
+                                PPC 2025
+                            </span>
+                        </div>
+
+                        <div class="mt-2 space-y-2">
+
+                            <input
+                                class="w-full px-3 py-1.5 text-xs text-slate-800 rounded-lg focus:outline-none"
+                                id="workbench-uc-search"
+                                onkeyup="renderWorkbenchUCList()"
+                                placeholder="Filtrar UC..."
+                                type="text"
+                            />
+
+                            <select
+                                class="w-full px-2.5 py-1.5 text-xs text-slate-800 rounded-lg focus:outline-none"
+                                id="workbench-uc-filter"
+                                onchange="renderWorkbenchUCList()"
+                            >
+                                <option value="ALL">Todas as UCs</option>
+                                <option value="MATCHED">Com Disciplinas Vinculadas</option>
+                                <option value="MANUAL">Com Ajuste Manual Travado</option>
+                                <option value="DEFERIDA">Deferidas (≥75%)</option>
+                                <option value="INDEFERIDA">Indeferidas / Pendentes</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto divide-y divide-slate-200" id="workbench-uc-list">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                </div>
+
+                <!-- COLUMN 2: CONHECIMENTOS DA IES DE ORIGEM -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col max-h-[820px]">
+
+                    <div class="p-3.5 border-b border-slate-200 bg-slate-800 text-white rounded-t-2xl">
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider">
+                                2. Conhecimentos da IES de Origem
+                            </span>
+
+                            <span
+                                class="bg-blue-500/30 border border-blue-400/40 text-blue-100 text-[11px] font-bold px-2 py-0.5 rounded"
+                                id="col2-ch-badge"
+                            >
+                                CH: 0h
+                            </span>
+                        </div>
+
+                        <p class="text-[11px] text-slate-300 mt-1">
+                            Vincule 1, 2 ou mais disciplinas aprovadas abaixo e arraste ou remaneje seus tópicos para a coluna 3.
+                        </p>
+
+                    </div>
+
+                    <!-- Multi-course Selector -->
+                    <div class="p-3 bg-slate-50 border-b border-slate-200">
+
+                        <div class="flex items-center justify-between mb-1.5">
+
+                            <span class="text-[11px] font-bold uppercase text-slate-700">
+                                <i class="fa-solid fa-layer-group text-senai-blue mr-1"></i>
+                                Juntar Disciplinas Aprovadas do Aluno:
+                            </span>
+
+                            <button
+                                class="text-[11px] font-semibold text-senai-blue hover:underline"
+                                onclick="toggleOriginPoolDrawer()"
+                            >
+                                + Puxar tópico de outra disciplina
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="max-h-36 overflow-y-auto space-y-1.5 pr-1"
+                            id="workbench-origin-courses-selector"
+                        >
+                            <!-- Checkboxes of eligible student courses -->
+                        </div>
+
+                    </div>
+
+                    <!-- Optional Drawer -->
+                    <div
+                        class="hidden p-3 bg-amber-50 border-b border-amber-200"
+                        id="origin-pool-drawer"
+                    >
+
+                        <div class="flex items-center justify-between mb-1.5">
+
+                            <span class="text-[11px] font-bold text-amber-900">
+                                Banco Geral de Conhecimentos Aprovados do Aluno:
+                            </span>
+
+                            <button
+                                class="text-xs text-amber-800 hover:text-black"
+                                onclick="toggleOriginPoolDrawer()"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+
+                        </div>
+
+                        <input
+                            class="w-full px-2.5 py-1 text-xs border border-amber-300 rounded-lg mb-2 bg-white"
+                            id="pool-topic-search"
+                            onkeyup="renderOriginPoolTopics()"
+                            placeholder="Buscar conhecimento em qualquer disciplina aprovada..."
+                            type="text"
+                        />
+
+                        <div
+                            class="max-h-32 overflow-y-auto space-y-1 text-xs"
+                            id="origin-pool-list"
+                        ></div>
+
+                    </div>
+
+                    <!-- Active Origin Knowledge Topics -->
+                    <div
+                        class="p-3 flex-1 overflow-y-auto space-y-2"
+                        id="workbench-origin-topics"
+                    >
+                        <!-- Populated dynamically -->
+                    </div>
+
+                </div>
+
+                <!-- COLUMN 3: CONHECIMENTOS EXIGIDOS -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col max-h-[820px]">
+
+                    <div class="p-3.5 border-b border-slate-200 bg-slate-800 text-white rounded-t-2xl ppc-column-header">
+
+                        <div class="flex items-center justify-between gap-2">
+
+                            <span class="text-xs font-bold uppercase tracking-wider">
+                                3. Ementa Oficial — Faculdade Ítalo Bologna
+                            </span>
+
+                            <button
+                                class="hidden bg-amber-400 hover:bg-amber-300 text-senai-dark font-bold text-[11px] px-2.5 py-1 rounded-lg transition"
+                                id="btn-reset-uc-manual"
+                                onclick="resetManualOverrideForCurrentUC()"
+                            >
+                                <i class="fa-solid fa-rotate-left mr-1"></i>
+                                Resetar Ajustes Manuais desta UC
+                            </button>
+
+                        </div>
+
+                        <div class="mt-1.5" id="col3-selected-uc-header">
+                            <div class="font-bold text-sm">
+                                Selecione uma UC na Coluna 1
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Real-Time Compatibility Meter -->
+                    <div
+                        class="p-3 bg-senai-sky border-b border-senai-blue/20 grid grid-cols-3 gap-2 text-center"
+                        id="col3-metrics-bar"
+                    >
+
+                        <div class="bg-white rounded-xl p-2 border border-slate-200">
+                            <div class="text-[10px] font-bold uppercase text-slate-500">
+                                Carga Horária
+                            </div>
+                            <div class="text-sm font-extrabold text-slate-800" id="meter-ch-val">
+                                0h / 0h (0%)
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-2 border border-slate-200">
+                            <div class="text-[10px] font-bold uppercase text-slate-500">
+                                Conhecimentos
+                            </div>
+                            <div class="text-sm font-extrabold text-slate-800" id="meter-know-val">
+                                0%
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-2 border border-slate-200">
+                            <div class="text-[10px] font-bold uppercase text-slate-500">
+                                Status Atual
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-600 mt-0.5" id="meter-status-val">
+                                —
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Target Official Knowledge Cards -->
+                    <div
+                        class="p-3 flex-1 overflow-y-auto space-y-2.5"
+                        id="workbench-target-topics"
+                    >
+                        <!-- Populated dynamically -->
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ETAPA 4: RESULTADO FINAL E EXPORTAÇÃO
+        ====================================================================== -->
+        <section class="step-panel hidden space-y-5" id="panel-step-4">
+
+            <!-- Top Export & Re-run Action Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+
+                <div>
+                    <h2 class="text-lg font-bold text-senai-navy">
+                        Parecer Final de Aproveitamento de Estudos e Justificativas Técnicas
+                    </h2>
+
+                    <p class="text-xs text-slate-500">
+                        Consolidação oficial considerando compatibilidade mínima de conhecimentos (≥<span id="rep-min-know">75</span>%), carga horária (≥<span id="rep-min-ch">75</span>%) e ajustes manuais preservados.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <div class="relative">
+
+                        <button
+                            type="button"
+                            class="bg-senai-navy hover:bg-senai-dark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                            onclick="toggleExportMenu()"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            id="export-as-button"
+                            style="background-color:#003865;color:#fff;border:1px solid #002647"
+                        >
+                            <i class="fa-solid fa-file-export"></i>
+                            Exportar como...
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+
+                        <div
+                            id="export-as-menu"
+                            class="hidden absolute right-0 top-full mt-2 z-30 min-w-52 bg-white border border-slate-200 rounded-xl shadow-xl p-2"
+                        >
+                            <button
+                                type="button"
+                                class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2"
+                                onclick="exportReportToExcel(); closeExportMenu();"
+                            >
+                                <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                                Excel (.xlsx)
+                            </button>
+
+                            <button
+                                type="button"
+                                class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+                                onclick="exportReportToCSV(); closeExportMenu();"
+                            >
+                                <i class="fa-solid fa-file-csv text-slate-600"></i>
+                                CSV (.csv)
+                            </button>
+
+                            <button
+                                type="button"
+                                class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+                                onclick="printOfficialPDF(); closeExportMenu();"
+                            >
+                                <i class="fa-solid fa-file-pdf text-slate-600"></i>
+                                PDF (.pdf)
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2"
+                        onclick="forceSaveProtocolNow()"
+                        title="Salvar a análise atual no banco de dados H2"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Salvar Análise
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Executive KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase text-slate-500">UCs Deferidas</div>
+                    <div class="text-2xl font-extrabold text-emerald-700 mt-1" id="kpi-deferred-count">0</div>
+                    <div class="text-xs text-slate-400 mt-0.5" id="kpi-total-ucs">de 0 UCs da matriz</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase text-slate-500">Carga Horária Aproveitada</div>
+                    <div class="text-2xl font-extrabold text-senai-blue mt-1" id="kpi-dispensed-ch">0h</div>
+                    <div class="text-xs text-slate-400 mt-0.5" id="kpi-remaining-ch">Restante a cursar: 0h</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase text-slate-500">Integralização no PPC</div>
+                    <div class="text-2xl font-extrabold text-senai-navy mt-1" id="kpi-completion-pct">0%</div>
+
+                    <div class="w-full bg-slate-200 rounded-full h-1.5 mt-2">
+                        <div class="bg-senai-blue h-1.5 rounded-full" id="kpi-completion-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase text-amber-800">Ajustes Manuais Preservados</div>
+                    <div class="text-2xl font-extrabold text-amber-700 mt-1" id="kpi-manual-count">0</div>
+                    <div class="text-xs text-amber-700 mt-0.5">Confronto lado a lado</div>
+                </div>
+
+                <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase text-rose-800">UCs Indeferidas</div>
+                    <div class="text-2xl font-extrabold text-rose-700 mt-1" id="kpi-rejected-count">0</div>
+                    <div class="text-xs text-rose-600 mt-0.5">Com justificativa técnica</div>
+                </div>
+
+            </div>
+
+            <!-- Student Identification Summary -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+
+                <h3 class="text-sm font-bold uppercase tracking-wider text-senai-navy border-b border-slate-200 pb-2 mb-3">
+                    Identificação do Processo Acadêmico
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">Aluno(a) Requerente</span>
+                        <strong class="text-slate-900" id="rep-student-name">—</strong>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">IES e Curso de Origem</span>
+                        <strong class="text-slate-900" id="rep-student-ies">—</strong>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">Matriz PPC de Destino</span>
+                        <strong class="text-senai-blue" id="rep-ppc-name">—</strong>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">Protocolo / Critérios</span>
+                        <strong class="text-slate-900" id="rep-protocol-criteria">—</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Complete Equivalency Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+
+                    <h3 class="text-base font-bold text-senai-navy">
+                        Quadro Geral do Parecer de Aproveitamento Curricular
+                    </h3>
+
+                    <select
+                        class="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white no-print"
+                        id="report-table-filter"
+                        onchange="renderFinalReport()"
+                    >
+                        <option value="ALL">Exibir Todas as UCs da Matriz</option>
+                        <option value="DEFERIDO">Apenas Deferidas</option>
+                        <option value="INDEFERIDO_ANALISADO">Apenas Indeferidas (Com Disciplina Analisada)</option>
+                        <option value="MANUAL">Apenas com Ajuste Manual Preservado</option>
+                    </select>
+
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse">
+
+                        <thead>
+                            <tr class="bg-senai-navy text-white text-xs uppercase tracking-wider">
+                                <th class="py-2.5 px-3">Etapa</th>
+                                <th class="py-2.5 px-3">UC Ítalo Bologna</th>
+                                <th class="py-2.5 px-3 text-center">CH Oficial</th>
+                                <th class="py-2.5 px-3">Disciplina(s) de Origem Agrupada(s)</th>
+                                <th class="py-2.5 px-3 text-center">CH Origem (% CH)</th>
+                                <th class="py-2.5 px-3 text-center">% Ementa</th>
+                                <th class="py-2.5 px-3 text-center">Origem Decisão</th>
+                                <th class="py-2.5 px-3 text-center">Parecer Final</th>
+                                <th class="py-2.5 px-3">Justificativa Técnica</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-200 text-xs" id="final-report-tbody"></tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <!-- Detailed Technical Justifications -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 page-break-before">
+
+                <h3 class="text-base font-bold text-rose-800 uppercase tracking-wider border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-exclamation"></i>
+                    Fundamentação Técnica Detalhada — Disciplinas Indeferidas
+                </h3>
+
+                <p class="text-xs text-slate-500 mb-4">
+                    Detalhamento dos conhecimentos específicos da ementa oficial da Faculdade SENAI Ítalo Bologna não contemplados ou insuficientes para dispensa.
+                </p>
+
+                <div class="space-y-3" id="rejected-justifications-cards"></div>
+
+            </div>
+
+            <!-- Institutional Signatures Block -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mt-4">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 text-center text-xs text-slate-600">
+
+                    <div>
+                        <div class="border-t border-slate-400 w-3/4 mx-auto pt-2 font-bold text-slate-800">
+                            Coordenação do Curso de Engenharia Mecânica
+                        </div>
+                        <div>Faculdade SENAI Ítalo Bologna</div>
+                    </div>
+
+                    <div>
+                        <div class="border-t border-slate-400 w-3/4 mx-auto pt-2 font-bold text-slate-800">
+                            Secretaria Acadêmica / Registro Escolar
+                        </div>
+                        <div>Faculdade SENAI Ítalo Bologna — Goiânia/GO</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =======================================================================
+         MODAL 1: ADD / EDIT STUDENT COURSE
+    ======================================================================== -->
+    <div
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print"
+        id="student-course-modal"
+    >
+
+        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-6 border border-slate-200">
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+
+                <h3 class="text-lg font-bold text-senai-navy" id="sc-modal-title">
+                    Adicionar Disciplina Cursada na Origem
+                </h3>
+
+                <button
+                    class="text-slate-400 hover:text-slate-700 text-lg"
+                    onclick="closeStudentCourseModal()"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <input id="sc-edit-id" type="hidden"/>
+
+            <div class="space-y-3.5">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">
+                        Nome da Disciplina de Origem *
+                    </label>
+
+                    <input
+                        class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                        id="sc-name"
+                        placeholder="Ex: Cálculo Diferencial e Integral I"
+                        type="text"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">
+                        IES de Origem *
+                    </label>
+
+                    <input
+                        class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                        id="sc-ies"
+                        placeholder="Ex: Universidade Federal de Goiás (UFG)"
+                        type="text"
+                    />
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Carga Horária (h) *
+                        </label>
+
+                        <input
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="sc-ch"
+                            max="600"
+                            min="10"
+                            type="number"
+                            value="60"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Nota Final *
+                        </label>
+
+                        <input
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                            id="sc-grade"
+                            placeholder="Ex: 8.0 ou 80"
+                            type="text"
+                            value="8.0"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">
+                            Situação Acadêmica *
+                        </label>
+
+                        <select
+                            class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-senai-blue"
+                            id="sc-status"
+                        >
+                            <option value="Aprovado">Aprovado</option>
+                            <option value="Aproveitamento">Aproveitamento</option>
+                            <option value="Retido / Reprovado">Retido / Reprovado</option>
+                            <option value="Cursando">Cursando</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">
+                        Ementa / Conhecimentos Cursados (separe tópicos por ponto ou ponto-e-vírgula) *
+                    </label>
+
+                    <textarea
+                        class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-senai-blue"
+                        id="sc-syllabus"
+                        placeholder="Descreva os tópicos de conhecimento cursados na disciplina..."
+                        rows="5"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="mt-5 flex justify-end gap-2">
+
+                <button
+                    class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                    onclick="closeStudentCourseModal()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    class="px-5 py-2 text-sm font-bold bg-senai-blue hover:bg-senai-navy text-white rounded-xl shadow-sm transition"
+                    onclick="saveStudentCourseModal()"
+                >
+                    Salvar Disciplina
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 2: REMANEJAR / VINCULAR TÓPICO DE CONHECIMENTO
+    ======================================================================== -->
+    <div
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print"
+        id="remap-topic-modal"
+    >
+
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200">
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+
+                <h3 class="text-base font-bold text-senai-navy">
+                    Vincular ou Remanejar Tópico de Conhecimento
+                </h3>
+
+                <button
+                    class="text-slate-400 hover:text-slate-700 text-lg"
+                    onclick="closeRemapModal()"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div
+                class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-xs"
+                id="remap-source-preview"
+            ></div>
+
+            <div class="space-y-3">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">
+                        1. Destino — Unidade Curricular do PPC Ítalo Bologna:
+                    </label>
+
+                    <select
+                        class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                        id="remap-target-uc"
+                        onchange="populateRemapTargetTopics()"
+                    ></select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">
+                        2. Tópico Oficial da Ementa para Receber este Conhecimento:
+                    </label>
+
+                    <select
+                        class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                        id="remap-target-topic"
+                    ></select>
+                </div>
+
+            </div>
+
+            <div class="mt-5 flex justify-end gap-2">
+
+                <button
+                    class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                    onclick="closeRemapModal()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    class="px-5 py-2 text-xs sm:text-sm font-bold bg-senai-blue hover:bg-senai-navy text-white rounded-xl shadow-sm"
+                    onclick="confirmRemapTopic()"
+                >
+                    Confirmar Remanejamento
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 3: BASE DE DADOS EXCEL ACUMULADA
+    ======================================================================== -->
+    <div
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print"
+        id="excel-db-modal"
+    >
+
+        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full p-6 border border-slate-200 max-h-[90vh] flex flex-col">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-senai-navy">
+                            Base de Dados Consolidada em Excel (.xlsx)
+                        </h3>
+
+                        <p class="text-xs text-slate-500">
+                            Salve múltiplos protocolos de análise curricular em um único banco estruturado (com armazenamento local automático e exportação multi-abas para BI/Excel).
+                        </p>
+                    </div>
+
+                </div>
+
+                <button
+                    class="text-slate-400 hover:text-slate-700 text-xl self-end sm:self-center"
+                    onclick="closeExcelDatabaseModal()"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <button
+                        class="bg-senai-blue hover:bg-senai-navy text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-2"
+                        onclick="saveCurrentAnalysisToExcelDB(false)"
+                    >
+                        <i class="fa-solid fa-plus-circle"></i>
+                        Gravar Análise Atual na Base
+                    </button>
+
+                    <button
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-2"
+                        onclick="exportConsolidatedExcelDatabase()"
+                    >
+                        <i class="fa-solid fa-file-excel"></i>
+                        Baixar Base Completa (.xlsx)
+                    </button>
+
+                    <button
+                        class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+                        onclick="document.getElementById('import-db-xlsx-input').click()"
+                        title="Importar arquivo Excel (.xlsx) gerado anteriormente para continuar acumulando registros"
+                    >
+                        <i class="fa-solid fa-file-import text-senai-blue"></i>
+                        Carregar Base Existente (.xlsx)
+                    </button>
+
+                    <input
+                        accept=".xlsx,.xls"
+                        class="hidden"
+                        id="import-db-xlsx-input"
+                        onchange="importExistingExcelDatabase(event)"
+                        type="file"
+                    />
+
+                </div>
+
+                <button
+                    class="text-rose-600 hover:bg-rose-50 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1"
+                    onclick="clearExcelDatabase()"
+                >
+                    <i class="fa-solid fa-trash-can"></i>
+                    Limpar Base
+                </button>
+
+            </div>
+
+            <!-- KPI Summary Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 text-center">
+
+                <div class="bg-senai-sky/60 border border-senai-blue/20 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-slate-500">Protocolos Salvos</div>
+                    <div class="text-lg font-extrabold text-senai-navy" id="db-kpi-protocols">0</div>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-emerald-700">Total UCs Deferidas</div>
+                    <div class="text-lg font-extrabold text-emerald-800" id="db-kpi-deferred">0</div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-blue-700">CH Total Aproveitada</div>
+                    <div class="text-lg font-extrabold text-senai-blue" id="db-kpi-ch">0h</div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-amber-700">Média Integralização</div>
+                    <div class="text-lg font-extrabold text-amber-800" id="db-kpi-avg">0%</div>
+                </div>
+
+            </div>
+
+            <!-- Stored Analyses Table -->
+            <div class="flex-1 overflow-y-auto rounded-xl border border-slate-200">
+
+                <table class="w-full text-left border-collapse">
+
+                    <thead>
+                        <tr class="bg-senai-navy text-white text-xs uppercase tracking-wider sticky top-0">
+                            <th class="py-2.5 px-3">Data/Hora</th>
+                            <th class="py-2.5 px-3">Protocolo</th>
+                            <th class="py-2.5 px-3">Aluno(a)</th>
+                            <th class="py-2.5 px-3">IES de Origem</th>
+                            <th class="py-2.5 px-3">PPC</th>
+                            <th class="py-2.5 px-3 text-center">Deferidas</th>
+                            <th class="py-2.5 px-3 text-center">CH Aproveitada</th>
+                            <th class="py-2.5 px-3 text-center">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-200 text-xs" id="excel-db-tbody">
+                        <tr>
+                            <td class="py-8 text-center text-slate-400" colspan="8">
+                                Nenhuma análise salva na base ainda. Clique em
+                                <strong>"Gravar Análise Atual na Base"</strong>
+                                para iniciar seu banco de dados Excel.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: ADICIONAR PPC PERSONALIZADO
+    ======================================================================== -->
+    <div
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[120] hidden items-center justify-center p-4 no-print"
+        id="add-ppc-modal"
+    >
+
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
+
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+
+                <div>
+                    <h3 class="text-lg font-bold text-senai-navy">
+                        Adicionar nova matriz PPC
+                    </h3>
+
+                    <p class="text-xs text-slate-500">
+                        Cadastre uma matriz própria e suas unidades curriculares.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="text-slate-400 hover:text-slate-700 text-xl"
+                    onclick="closeAddPPCModal()"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                <label class="text-xs font-bold text-slate-700">
+                    Nome da matriz
+                    <input
+                        id="new-ppc-name"
+                        class="mt-1 w-full px-3 py-2 border rounded-lg"
+                        placeholder="Ex.: PPC Engenharia Mecânica 2027"
+                    />
+                </label>
+
+                <label class="text-xs font-bold text-slate-700">
+                    Identificador/ano
+                    <input
+                        id="new-ppc-year"
+                        class="mt-1 w-full px-3 py-2 border rounded-lg"
+                        placeholder="Ex.: 2027"
+                    />
+                </label>
+
+                <label class="text-xs font-bold text-slate-700 md:col-span-2">
+                    Carga horária total (horas)
+                    <input
+                        id="new-ppc-hours"
+                        type="number"
+                        min="1"
+                        class="mt-1 w-full px-3 py-2 border rounded-lg"
+                        placeholder="Ex.: 4000"
+                    />
+                </label>
+
+            </div>
+
+            <label class="block text-xs font-bold text-slate-700 mt-4">
+                Unidades curriculares (uma por linha)
+            </label>
+
+            <p class="text-xs text-slate-500 mb-2">
+                Formato: <strong>Código | Período | Nome da disciplina | CH | Ementa</strong>
+            </p>
+
+            <textarea
+                id="new-ppc-courses"
+                rows="9"
+                class="w-full px-3 py-2 border rounded-lg text-xs font-mono"
+                placeholder="EM27-101 | Módulo 1 | CÁLCULO I | 80 | Limites, derivadas e integrais.
+EM27-102 | Módulo 1 | FÍSICA I | 60 | Cinemática, dinâmica e energia."
+            ></textarea>
+
+            <div class="flex justify-end gap-2 mt-4">
+
+                <button
+                    type="button"
+                    class="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200"
+                    onclick="closeAddPPCModal()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="px-4 py-2 text-sm font-bold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700"
+                    onclick="saveCustomPPC()"
+                >
+                    <i class="fa-solid fa-check mr-1"></i>
+                    Adicionar matriz
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 4: TRILHA DE AUDITORIA & HISTÓRICO DE AÇÕES
+    ======================================================================== -->
+    <div
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print"
+        id="audit-log-modal"
+    >
+
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-6 border border-slate-200 max-h-[85vh] flex flex-col">
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-xl bg-senai-sky text-senai-blue flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-senai-navy">
+                            Trilha de Auditoria — Ações Salvas no Protocolo
+                        </h3>
+
+                        <p class="text-xs text-slate-500" id="audit-modal-subtitle">
+                            Registro cronológico de todas as edições, vinculações e análises realizadas.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button
+                    class="text-slate-400 hover:text-slate-700 text-xl"
+                    onclick="closeAuditLogModal()"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs" id="audit-log-list">
+                <div class="text-center text-slate-400 py-8">
+                    Nenhuma ação registrada neste protocolo ainda.
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+
+                <span class="text-[11px] text-slate-500">
+                    <i class="fa-solid fa-shield-check text-emerald-600 mr-1"></i>
+                    As alterações são gravadas somente ao clicar em “Salvar Análise”.
+                </span>
+
+                <button
+                    class="px-4 py-2 text-xs sm:text-sm font-bold bg-senai-navy text-white rounded-xl hover:bg-senai-dark"
+                    onclick="closeAuditLogModal()"
+                >
+                    Fechar
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 5: SINCRONIZAÇÃO EM NUVEM
+         GOOGLE APPS SCRIPT + PLANILHA GOOGLE
+    ======================================================================== -->
+
+
+    <!-- =======================================================================
+         APPLICATION JAVASCRIPT:
+         PPC DATASETS, PARSER, SIDE-BY-SIDE ENGINE & PERSISTENCE
+    ======================================================================== -->
+
+    <script src="/js/app.js" th:src="@{/js/app.js}"></script>
+    <script src="/js/api-bridge.js" th:src="@{/js/api-bridge.js}"></script>
+
+</body>
+</html>
