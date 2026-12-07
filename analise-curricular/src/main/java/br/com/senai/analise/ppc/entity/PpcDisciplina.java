@@ -27,7 +27,7 @@ public class PpcDisciplina {
     @Column(nullable = false)
     private Integer ch;
 
-    @Column(columnDefinition = "CLOB")
+    @Column(columnDefinition = "LONGTEXT")
     private String syllabus;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
