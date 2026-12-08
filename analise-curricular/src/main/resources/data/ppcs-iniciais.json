@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "2019",
+    "name": "PPC Engenharia Mecânica 2019",
+    "totalHours": 4100,
+    "subtitle": "Matriz Curricular Modular (Módulos 1 ao 10 • 4.100h) — Faculdade SENAI Ítalo Bologna.",
+    "courses": [
+      {
+        "id": "19-M1-01",
+        "code": "EM19-101",
+        "period": "Módulo 1",
+        "name": "INTRODUÇÃO À ENGENHARIA MECÂNICA",
+        "ch": 40,
+        "syllabus": "História e evolução da engenharia mecânica. Perfil profissional e atribuições CONFEA/CREA. Metodologia de projeto em engenharia, criatividade, inovação tecnológica e ética."
+      },
+      {
+        "id": "19-M1-02",
+        "code": "EM19-102",
+        "period": "Módulo 1",
+        "name": "PROJETO MECÂNICO AUXILIADO POR COMPUTADOR",
+        "ch": 40,
+        "syllabus": "Introdução ao CAD 2D e 3D. Sistemas de coordenadas e interface gráfica. Criação de esboços paramétricos, restrições geométricas e dimensionais. Modelagem de sólidos básicos e geração de vistas ortogonais."
+      },
+      {
+        "id": "19-M1-03",
+        "code": "EM19-103",
+        "period": "Módulo 1",
+        "name": "CÁLCULO 1",
+        "ch": 80,
+        "syllabus": "Funções reais de uma variável real. Limites e continuidade de funções. Derivadas, interpretação geométrica e regras de derivação. Regra da cadeia e derivação implícita. Aplicações de derivadas: taxas relacionadas, máximos, mínimos e otimização."
+      },
+      {
+        "id": "19-M1-04",
+        "code": "EM19-104",
+        "period": "Módulo 1",
+        "name": "PROJETO INTEGRADOR I",
+        "ch": 40,
+        "syllabus": "Desenvolvimento de projeto interdisciplinar aplicado aos fundamentos da engenharia mecânica. Leitura de desenho técnico e cálculo aplicado."
+      },
+      {
+        "id": "19-M1-05",
+        "code": "EM19-105",
+        "period": "Módulo 1",
+        "name": "DESENHO TÉCNICO",
+        "ch": 40,
+        "syllabus": "Normas técnicas ABNT para desenho técnico e caligrafia técnica. Escalas e cotagem normalizada. Projeções ortogonais no 1º e 3º diedros. Cortes, seções, rupturas e perspectivas isométrica e cavaleira."
+      },
+      {
+        "id": "19-M1-06",
+        "code": "EM19-106",
+        "period": "Módulo 1",
+        "name": "LÍNGUA PORTUGUESA",
+        "ch": 80,
+        "syllabus": "Leitura, interpretação e produção textual. Coesão e coerência textual. Norma culta, concordância, regência e comunicação empresarial."
+      },
+      {
+        "id": "19-M1-07",
+        "code": "EM19-107",
+        "period": "Módulo 1",
+        "name": "PROCESSOS QUÍMICOS E QUÍMICA EXPERIMENTAL",
+        "ch": 80,
+        "syllabus": "Estrutura atômica, ligações químicas e estequiometria. Soluções, termoquímica e cinética química. Eletroquímica, corrosão metálica e práticas de laboratório químico."
+      },
+      {
+        "id": "19-M2-01",
+        "code": "EM19-201",
+        "period": "Módulo 2",
+        "name": "CÁLCULO 2",
+        "ch": 80,
+        "syllabus": "Integral indefinida e técnicas de integração (substituição, partes e frações parciais). Integral definida e Teorema Fundamental do Cálculo. Cálculo de áreas planas e volumes de sólidos de revolução. Comprimento de arco e integrais impróprias."
+      },
+      {
+        "id": "19-M2-02",
+        "code": "EM19-202",
+        "period": "Módulo 2",
+        "name": "PROJETO INTEGRADOR II",
+        "ch": 40,
+        "syllabus": "Integração de física experimental, modelagem CAD 3D e metodologia científica na concepção de protótipo mecânico."
+      },
+      {
+        "id": "19-M2-03",
+        "code": "EM19-203",
+        "period": "Módulo 2",
+        "name": "METODOLOGIA CIENTÍFICA",
+        "ch": 40,
+        "syllabus": "Método científico, tipos de pesquisa tecnológica e busca em bases científicas. Redação técnico-científica, elaboração de projetos de pesquisa/extensão e normalização ABNT."
+      },
+      {
+        "id": "19-M2-04",
+        "code": "EM19-204",
+        "period": "Módulo 2",
+        "name": "PROJETO MECÂNICO AUXILIADO POR COMPUTADOR II",
+        "ch": 40,
+        "syllabus": "Modelagem avançada de peças mecânicas em CAD 3D, superfícies e chapas metálicas. Montagens de conjuntos mecânicos e análise de interferência. Detalhamento técnico completo com lista de materiais."
+      },
+      {
+        "id": "19-M2-05",
+        "code": "EM19-205",
+        "period": "Módulo 2",
+        "name": "FÍSICA GERAL E EXPERIMENTAL 1",
+        "ch": 80,
+        "syllabus": "Grandezas físicas e vetores. Cinemática escalar e vetorial em 1D, 2D e 3D. Leis de Newton e dinâmica da partícula. Trabalho, energia cinética e conservação da energia mecânica. Momento linear, impulso, colisões e práticas experimentais."
+      },
+      {
+        "id": "19-M2-06",
+        "code": "EM19-206",
+        "period": "Módulo 2",
+        "name": "GEOMETRIA ANALÍTICA",
+        "ch": 80,
+        "syllabus": "Vetores no R2 e R3, operações vetoriais, produtos escalar, vetorial e misto. Equações da reta e do plano, posições relativas, ângulos e distâncias. Estudo das cônicas e superfícies quádricas."
+      },
+      {
+        "id": "19-M2-07",
+        "code": "EM19-207",
+        "period": "Módulo 2",
+        "name": "REDAÇÃO E RELATÓRIOS TÉCNICOS",
+        "ch": 40,
+        "syllabus": "Estrutura e elaboração de relatórios técnicos de engenharia. Memoriais descritivos, laudos técnicos e apresentações técnicas."
+      },
+      {
+        "id": "19-M3-01",
+        "code": "EM19-301",
+        "period": "Módulo 3",
+        "name": "CIÊNCIA DOS MATERIAIS I",
+        "ch": 80,
+        "syllabus": "Classificação dos materiais de engenharia e estrutura cristalina dos metais. Planos, direções cristalográficas e imperfeições cristalinas. Difusão atômica, propriedades mecânicas e ensaios mecânicos (tração, dureza, impacto)."
+      },
+      {
+        "id": "19-M3-02",
+        "code": "EM19-302",
+        "period": "Módulo 3",
+        "name": "MECÂNICA GERAL",
+        "ch": 80,
+        "syllabus": "Estática dos pontos materiais e corpos rígidos em 2D e 3D. Sistemas de forças equivalentes e equilíbrio. Análise estrutural de treliças, pórticos e máquinas. Centroide, centro de gravidade, momento de inércia e atrito seco."
+      },
+      {
+        "id": "19-M3-03",
+        "code": "EM19-303",
+        "period": "Módulo 3",
+        "name": "FÍSICA GERAL E EXPERIMENTAL II",
+        "ch": 40,
+        "syllabus": "Cinemática e dinâmica da rotação de corpos rígidos e momento angular. Estática e dinâmica dos fluidos básicos. Oscilações harmônicas simples e amortecidas. Ondas mecânicas, acústica e experimentos laboratoriais."
+      },
+      {
+        "id": "19-M3-04",
+        "code": "EM19-304",
+        "period": "Módulo 3",
+        "name": "INTRODUÇÃO À CIÊNCIA DA COMPUTAÇÃO",
+        "ch": 40,
+        "syllabus": "Arquitetura de computadores e lógica de programação. Algoritmos, estruturas condicionais e de repetição. Vetores e matrizes aplicados à engenharia."
+      },
+      {
+        "id": "19-M3-05",
+        "code": "EM19-305",
+        "period": "Módulo 3",
+        "name": "ÁLGEBRA LINEAR",
+        "ch": 80,
+        "syllabus": "Sistemas lineares, matrizes e determinantes. Espaços vetoriais, dependência linear, bases e dimensão. Transformações lineares, núcleo, imagem, autovalores, autovetores e diagonalização."
+      },
+      {
+        "id": "19-M3-06",
+        "code": "EM19-306",
+        "period": "Módulo 3",
+        "name": "CÁLCULO 3",
+        "ch": 40,
+        "syllabus": "Funções de várias variáveis, limites, continuidade e derivadas parciais. Diferencial total, regra da cadeia, vetor gradiente e derivadas direcionais. Máximos e mínimos de várias variáveis e multiplicadores de Lagrange. Integrais duplas e triplas em coordenadas cartesianas, polares, cilíndricas e esféricas."
+      },
+      {
+        "id": "19-M3-07",
+        "code": "EM19-307",
+        "period": "Módulo 3",
+        "name": "TERMODINÂMICA",
+        "ch": 40,
+        "syllabus": "Propriedades das substâncias puras e gases ideais. Primeira Lei da Termodinâmica para sistemas fechados e volumes de controle (bocais, turbinas, compressores, trocadores). Segunda Lei da Termodinâmica, ciclo de Carnot, entropia, exergia e ciclos motores e de refrigeração."
+      },
+      {
+        "id": "19-M4-01",
+        "code": "EM19-401",
+        "period": "Módulo 4",
+        "name": "RESISTÊNCIA DOS MATERIAIS I",
+        "ch": 40,
+        "syllabus": "Tensão e deformação normal e de cisalhamento e Lei de Hooke. Solicitações axiais e estruturas estaticamente indeterminadas. Torção de eixos circulares. Flexão pura e simples em vigas, tensões normais e de cisalhamento na flexão."
+      },
+      {
+        "id": "19-M4-02",
+        "code": "EM19-402",
+        "period": "Módulo 4",
+        "name": "MECÂNICA DOS FLUIDOS",
+        "ch": 40,
+        "syllabus": "Propriedades físicas dos fluidos, estática dos fluidos e manometria. Empuxo e estabilidade de corpos flutuantes. Cinemática e análise integral: conservação da massa, equação de Bernoulli e conservação da quantidade de movimento."
+      },
+      {
+        "id": "19-M4-03",
+        "code": "EM19-403",
+        "period": "Módulo 4",
+        "name": "FÍSICA GERAL E EXPERIMENTAL III",
+        "ch": 40,
+        "syllabus": "Carga elétrica, Lei de Coulomb, campo elétrico e Lei de Gauss. Potencial elétrico, capacitância e circuitos de corrente contínua. Campo magnético, Lei de Biot-Savart, Lei de Ampère e indução eletromagnética."
+      },
+      {
+        "id": "19-M4-04",
+        "code": "EM19-404",
+        "period": "Módulo 4",
+        "name": "MODELAGEM MATEMÁTICA E SIMULAÇÃO COMPUTACIONAL",
+        "ch": 80,
+        "syllabus": "Equações diferenciais ordinárias aplicadas a sistemas mecânicos, térmicos e fluidos. Transformada de Laplace e métodos numéricos computacionais. Introdução à simulação CAE (Análise por Elementos Finitos - FEA e CFD)."
+      },
+      {
+        "id": "19-M4-05",
+        "code": "EM19-405",
+        "period": "Módulo 4",
+        "name": "ESTATÍSTICA E PROBABILIDADE",
+        "ch": 80,
+        "syllabus": "Estatística descritiva, medidas de tendência central e dispersão. Teoria das probabilidades e distribuições Binomial, Poisson e Normal. Amostragem, estimação de parâmetros, testes de hipóteses, correlação e regressão linear."
+      },
+      {
+        "id": "19-M4-06",
+        "code": "EM19-406",
+        "period": "Módulo 4",
+        "name": "PROJETO INTEGRADOR III",
+        "ch": 40,
+        "syllabus": "Projeto aplicado envolvendo dimensionamento estrutural básico, seleção de materiais e simulação numérica."
+      },
+      {
+        "id": "19-M4-07",
+        "code": "EM19-407",
+        "period": "Módulo 4",
+        "name": "CIÊNCIAS DOS MATERIAIS II",
+        "ch": 80,
+        "syllabus": "Diagramas de fases binários e sistema Ferro-Carbono. Transformações de fases e curvas TTT/CCT. Tratamentos térmicos e termoquímicos dos aços. Aços liga, ferros fundidos, polímeros, cerâmicos e compósitos."
+      },
+      {
+        "id": "19-M4-08",
+        "code": "EM19-408",
+        "period": "Módulo 4",
+        "name": "PROCESSOS DE FUNDIÇÃO",
+        "ch": 40,
+        "syllabus": "Solidificação de metais e ligas, contração e porosidade. Moldagem em areia, casca (shell molding), microfusão e fundição sob pressão. Dimensionamento de canais de enchimento, massalotes e inspeção de fundidos."
+      },
+      {
+        "id": "19-M5-01",
+        "code": "EM19-501",
+        "period": "Módulo 5",
+        "name": "PROCESSOS DE USINAGEM",
+        "ch": 80,
+        "syllabus": "Mecânica da formação de cavacos e geometria das ferramentas de corte. Forças e potência de usinagem, desgaste, vida da ferramenta e fluidos de corte. Processos convencionais: torneamento, fresamento, furação, mandrilamento e retificação."
+      },
+      {
+        "id": "19-M5-02",
+        "code": "EM19-502",
+        "period": "Módulo 5",
+        "name": "PROCESSOS DE CONFORMAÇÃO MECÂNICA",
+        "ch": 40,
+        "syllabus": "Comportamento plástico dos metais a frio e a quente. Processos de laminação, forjamento livre e em matriz, extrusão e trefilação. Estampagem de chapas metálicas, cálculo de forças e defeitos."
+      },
+      {
+        "id": "19-M5-03",
+        "code": "EM19-503",
+        "period": "Módulo 5",
+        "name": "FENÔMENOS DE TRANSPORTE",
+        "ch": 40,
+        "syllabus": "Escoamento interno e externo de fluidos viscosos, análise dimensional e perda de carga distribuída e localizada. Transferência de calor por condução unidimensional e bidimensional. Convecção forçada e natural, radiação térmica e trocadores de calor."
+      },
+      {
+        "id": "19-M5-04",
+        "code": "EM19-504",
+        "period": "Módulo 5",
+        "name": "METROLOGIA",
+        "ch": 80,
+        "syllabus": "Vocabulário Internacional de Metrologia (VIM), SI, erros de medição, calibração e incerteza de medição. Paquímetros, micrômetros, relógios comparadores, goniômetros e calibradores. Rugosidade superficial, tolerâncias ISO e GD&T."
+      },
+      {
+        "id": "19-M5-05",
+        "code": "EM19-505",
+        "period": "Módulo 5",
+        "name": "RESISTÊNCIA DOS MATERIAIS II",
+        "ch": 40,
+        "syllabus": "Carregamentos combinados e transformação de tensões e deformações planas (Círculo de Mohr). Critérios de escoamento e fratura (Tresca e Von Mises). Linha elástica e deflexão de vigas. Flambagem de colunas e cargas excêntricas."
+      },
+      {
+        "id": "19-M5-06",
+        "code": "EM19-506",
+        "period": "Módulo 5",
+        "name": "ELEMENTOS DE MÁQUINAS I",
+        "ch": 40,
+        "syllabus": "Fadiga dos materiais metálicos e critérios de Soderberg, Goodman e Gerber. Dimensionamento de eixos e árvores de transmissão, chavetas e estrias. Uniões parafusadas, rebitadas e molas mecânicas."
+      },
+      {
+        "id": "19-M5-07",
+        "code": "EM19-507",
+        "period": "Módulo 5",
+        "name": "SEGURANÇA DO TRABALHO",
+        "ch": 40,
+        "syllabus": "Legislação trabalhista e Normas Regulamentadoras (NR-06, NR-10, NR-12 segurança em máquinas, NR-13 vasos de pressão e NR-35). Higiene ocupacional, mapas de risco, prevenção de incêndios e gestão de SST."
+      },
+      {
+        "id": "19-M6-01",
+        "code": "EM19-601",
+        "period": "Módulo 6",
+        "name": "PROJETO INTEGRADOR IV",
+        "ch": 40,
+        "syllabus": "Desenvolvimento de projeto de fabricação mecânica integrando usinagem, metrologia dimensional e elementos de máquinas."
+      },
+      {
+        "id": "19-M6-02",
+        "code": "EM19-602",
+        "period": "Módulo 6",
+        "name": "ELEMENTOS DE MÁQUINAS II",
+        "ch": 40,
+        "syllabus": "Seleção e dimensionamento de mancais de rolamento e deslizamento e lubrificação. Transmissões flexíveis por correias e correntes. Engrenagens cilíndricas de dentes retos, helicoidais, cônicas, parafuso sem-fim, freios e embreagens."
+      },
+      {
+        "id": "19-M6-03",
+        "code": "EM19-603",
+        "period": "Módulo 6",
+        "name": "ELETROTÉCNICA GERAL",
+        "ch": 80,
+        "syllabus": "Circuitos de corrente alternada monofásicos e trifásicos, potência e correção do fator de potência. Transformadores e motores elétricos de indução trifásicos. Acionamentos elétricos industriais e proteção elétrica."
+      },
+      {
+        "id": "19-M6-04",
+        "code": "EM19-604",
+        "period": "Módulo 6",
+        "name": "MECÂNICA DOS SÓLIDOS",
+        "ch": 80,
+        "syllabus": "Estática dos corpos rígidos: equilíbrio de partículas e corpos rígidos em 2D e 3D. Forças distribuídas, centroides e momentos de inércia de área. Análise de treliças, pórticos, máquinas, diagramas de esforços internos e atrito seco."
+      },
+      {
+        "id": "19-M6-05",
+        "code": "EM19-605",
+        "period": "Módulo 6",
+        "name": "DIREITOS HUMANOS E IDENTIDADE CULTURAL",
+        "ch": 80,
+        "syllabus": "Fundamentos históricos dos direitos humanos, diversidade cultural, relações étnico-raciais, cidadania e inclusão no ambiente industrial."
+      },
+      {
+        "id": "19-M6-06",
+        "code": "EM19-606",
+        "period": "Módulo 6",
+        "name": "SOLDAGEM",
+        "ch": 40,
+        "syllabus": "Metalurgia da soldagem, zona termicamente afetada (ZTA) e soldabilidade dos aços. Processos SMAW, GMAW (MIG/MAG), GTAW (TIG) e FCAW. Simbologia de soldagem, descontinuidades e ensaios não destrutivos (END)."
+      },
+      {
+        "id": "19-M6-07",
+        "code": "EM19-607",
+        "period": "Módulo 6",
+        "name": "RELAÇÕES HUMANAS NO TRABALHO",
+        "ch": 40,
+        "syllabus": "Comportamento organizacional, liderança, motivação, trabalho em equipe, gestão de conflitos e avaliação de desempenho."
+      },
+      {
+        "id": "19-M7-01",
+        "code": "EM19-701",
+        "period": "Módulo 7",
+        "name": "SISTEMAS FLUIDOMECÂNICOS",
+        "ch": 120,
+        "syllabus": "Bombas hidráulicas centrífugas e de deslocamento positivo, curvas características e cavitação (NPSH). Ventiladores e compressores industriais. Circuitos hidráulicos e pneumáticos: válvulas direcionais, de pressão e vazão, atuadores e eletropneumática."
+      },
+      {
+        "id": "19-M7-02",
+        "code": "EM19-702",
+        "period": "Módulo 7",
+        "name": "MANUTENÇÃO INDUSTRIAL",
+        "ch": 80,
+        "syllabus": "Manutenção corretiva, preventiva, preditiva e Engenharia de Manutenção. TPM (Manutenção Produtiva Total) e RCM (Confiabilidade). Análise de falhas (FMEA) e indicadores MTBF, MTTR e disponibilidade."
+      },
+      {
+        "id": "19-M7-03",
+        "code": "EM19-703",
+        "period": "Módulo 7",
+        "name": "SISTEMAS DE GESTÃO DA QUALIDADE",
+        "ch": 80,
+        "syllabus": "Gestão da Qualidade Total (TQM) e requisitos da norma ABNT NBR ISO 9001. Controle Estatístico de Processo (CEP) e capacidade de processo (Cp/Cpk). FMEA, MASP/PDCA, auditorias e certificação."
+      },
+      {
+        "id": "19-M7-04",
+        "code": "EM19-704",
+        "period": "Módulo 7",
+        "name": "ENGENHARIA ECONÔMICA",
+        "ch": 40,
+        "syllabus": "Matemática financeira aplicada a projetos de engenharia. Fluxo de caixa, Valor Presente Líquido (VPL), Taxa Interna de Retorno (TIR) e Payback. Análise de substituição de equipamentos e depreciação."
+      },
+      {
+        "id": "19-M7-05",
+        "code": "EM19-705",
+        "period": "Módulo 7",
+        "name": "CALDEIRAS, VASOS DE PRESSÃO E TUBULAÇÕES",
+        "ch": 80,
+        "syllabus": "Caldeiras geradoras de vapor, eficiência térmica e segurança operacional. Projeto mecânico de vasos de pressão segundo código ASME Seção VIII Div. 1. Tubulações industriais: materiais, schedules, acessórios, análise de tensões e norma NR-13."
+      },
+      {
+        "id": "19-M8-01",
+        "code": "EM19-801",
+        "period": "Módulo 8",
+        "name": "PROJETO INTEGRADOR V",
+        "ch": 40,
+        "syllabus": "Projeto multidisciplinar de sistemas térmicos, fluidomecânicos e gestão da manutenção industrial."
+      },
+      {
+        "id": "19-M8-02",
+        "code": "EM19-802",
+        "period": "Módulo 8",
+        "name": "DESENVOLVIMENTO DE PRODUTOS",
+        "ch": 40,
+        "syllabus": "Metodologia de desenvolvimento integrado de produtos (PDP): projeto informacional, conceitual, preliminar e detalhado. QFD (Desdobramento da Função Qualidade), DFMA e prototipagem."
+      },
+      {
+        "id": "19-M8-03",
+        "code": "EM19-803",
+        "period": "Módulo 8",
+        "name": "ADMINISTRAÇÃO E ECONOMIA",
+        "ch": 40,
+        "syllabus": "Fundamentos de administração organizacional e planejamento estratégico. Conceitos de microeconomia e macroeconomia. Engenharia econômica: juros compostos, VPL, TIR, Payback e análise de viabilidade de projetos."
+      },
+      {
+        "id": "19-M8-04",
+        "code": "EM19-804",
+        "period": "Módulo 8",
+        "name": "CONTROLE ESTATÍSTICO DE PROCESSO",
+        "ch": 40,
+        "syllabus": "Variabilidade de processos industriais e cartas de controle por variáveis (X-barra, R) e por atributos. Índices de capacidade de processo (Cp, Cpk, Pp, Ppk) e planos de amostragem."
+      },
+      {
+        "id": "19-M8-05",
+        "code": "EM19-805",
+        "period": "Módulo 8",
+        "name": "PLANEJAMENTO E CONTROLE DA PRODUÇÃO",
+        "ch": 80,
+        "syllabus": "Sistemas produtivos, previsão de demanda e planejamento mestre (MPS). MRP, MRP II, ERP e gestão de estoques. Sequenciamento de operações, Lean Manufacturing, JIT, Kanban e teoria das restrições (TOC)."
+      },
+      {
+        "id": "19-M8-06",
+        "code": "EM19-806",
+        "period": "Módulo 8",
+        "name": "GESTÃO DE PROJETOS E PROJETOS DE INOVAÇÃO",
+        "ch": 40,
+        "syllabus": "Gerenciamento de projetos (PMBOK e metodologias ágeis Scrum/Kanban), EAP, cronograma PERT/CPM, custos e riscos. Gestão da inovação tecnológica, propriedade intelectual e patentes."
+      },
+      {
+        "id": "19-M8-07",
+        "code": "EM19-807",
+        "period": "Módulo 8",
+        "name": "REFRIGERAÇÃO E AR-CONDICIONADO",
+        "ch": 80,
+        "syllabus": "Ciclos de refrigeração por compressão de vapor e absorção, fluidos refrigerantes, compressores, condensadores e evaporadores. Psicrometria do ar úmido, cálculo de carga térmica e sistemas de climatização."
+      },
+      {
+        "id": "19-M8-08",
+        "code": "EM19-808",
+        "period": "Módulo 8",
+        "name": "COMANDO NUMÉRICO COMPUTADORIZADO - CNC",
+        "ch": 40,
+        "syllabus": "Arquitetura de máquinas-ferramenta CNC e sistemas de coordenadas. Programação ISO (códigos G e M), ciclos fixos de torneamento e fresamento e compensação de ferramentas."
+      },
+      {
+        "id": "19-M9-01",
+        "code": "EM19-901",
+        "period": "Módulo 9",
+        "name": "ANÁLISE DE ENGENHARIA E MANUFATURA ASSISTIDA POR COMPUTADOR",
+        "ch": 40,
+        "syllabus": "Simulação estrutural e térmica assistida por computador (CAE/MEF) e integração CAD/CAE/CAM. Geração de trajetórias de ferramentas para fresamento e torneamento em software CAM e pós-processamento."
+      },
+      {
+        "id": "19-M9-02",
+        "code": "EM19-902",
+        "period": "Módulo 9",
+        "name": "CIÊNCIAS DO AMBIENTE",
+        "ch": 40,
+        "syllabus": "Sustentabilidade, legislação ambiental e avaliação de impactos ambientais (EIA/RIMA). Gestão de resíduos sólidos industriais, tratamento de efluentes, emissões atmosféricas e economia circular."
+      },
+      {
+        "id": "19-M9-03",
+        "code": "EM19-903",
+        "period": "Módulo 9",
+        "name": "AUTOMAÇÃO E CONTROLE",
+        "ch": 80,
+        "syllabus": "Modelagem de sistemas dinâmicos, função de transferência e controladores PID. Sensores industriais, atuadores e programação de Controladores Lógicos Programáveis (CLP)."
+      },
+      {
+        "id": "19-M9-04",
+        "code": "EM19-904",
+        "period": "Módulo 9",
+        "name": "VIBRAÇÕES MECÂNICAS",
+        "ch": 40,
+        "syllabus": "Sistemas vibratórios de um grau de liberdade: vibração livre, forçada harmônica e amortecimento viscoso. Ressonância, desbalanceamento rotativo e isolamento de vibração. Sistemas com múltiplos graus de liberdade, frequências naturais e modos de vibrar."
+      },
+      {
+        "id": "19-M9-05",
+        "code": "EM19-905",
+        "period": "Módulo 9",
+        "name": "LEGISLAÇÃO E ÉTICA PROFISSIONAL",
+        "ch": 40,
+        "syllabus": "Código de Ética Profissional da Engenharia, Lei 5.194/66 e Sistema CONFEA/CREA. Anotação de Responsabilidade Técnica (ART) e responsabilidade civil do engenheiro."
+      },
+      {
+        "id": "19-M9-06",
+        "code": "EM19-906",
+        "period": "Módulo 9",
+        "name": "INSTALAÇÕES MECÂNICAS INDUSTRIAIS",
+        "ch": 80,
+        "syllabus": "Projeto de redes de ar comprimido, redes de vapor, condensado e água industrial. Sistemas de movimentação de materiais (pontes rolantes e transportadores contínuos) e layout industrial."
+      },
+      {
+        "id": "19-M9-07",
+        "code": "EM19-907",
+        "period": "Módulo 9",
+        "name": "MÁQUINAS TÉRMICAS",
+        "ch": 80,
+        "syllabus": "Motores de combustão interna alternativos (ciclos Otto e Diesel), termoquímica da combustão e emissões. Turbinas a vapor e turbinas a gás (ciclos Rankine e Brayton), caldeiras e cogeração."
+      },
+      {
+        "id": "19-M9-08",
+        "code": "EM19-908",
+        "period": "Módulo 9",
+        "name": "PROJETO FINAL DE CURSO I",
+        "ch": 40,
+        "syllabus": "Concepção e estruturação do Trabalho de Conclusão de Curso (TCC): delimitação do tema, problematização, revisão da literatura e metodologia."
+      },
+      {
+        "id": "19-M10-01",
+        "code": "EM19-1001",
+        "period": "Módulo 10",
+        "name": "PROJETO FINAL DE CURSO II",
+        "ch": 40,
+        "syllabus": "Execução experimental, numérica ou projetual do TCC, análise de resultados, redação final e defesa oral perante banca avaliadora."
+      },
+      {
+        "id": "19-M10-02",
+        "code": "EM19-1002",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - METROLOGIA DIMENSIONAL: MEDIÇÃO POR COORDENADAS",
+        "ch": 80,
+        "syllabus": "Princípios da medição por coordenadas (MMC), sistemas de apalpação, alinhamento de peças, programação de rotinas de medição 3D, avaliação de tolerâncias geométricas (GD&T) e incerteza na metrologia tridimensional."
+      },
+      {
+        "id": "19-M10-03",
+        "code": "EM19-1003",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - MANUTENÇÃO PREDITIVA",
+        "ch": 80,
+        "syllabus": "Técnicas preditivas aplicadas a ativos industriais: análise de vibrações mecânicas, termografia infravermelha, análise de lubrificantes e ferrografia, ultrassom industrial e monitoramento de condição."
+      },
+      {
+        "id": "19-M10-04",
+        "code": "EM19-1004",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - METODOLOGIAS ATIVAS DE ENSINO NA ENGENHARIA",
+        "ch": 80,
+        "syllabus": "Abordagens pedagógicas inovadoras aplicadas ao ensino de engenharia: Aprendizagem Baseada em Problemas (PBL), Aprendizagem Baseada em Projetos, sala de aula invertida, estudo de caso e avaliação por competências."
+      },
+      {
+        "id": "19-M10-05",
+        "code": "EM19-1005",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - DOCÊNCIA DE NÍVEL SUPERIOR",
+        "ch": 80,
+        "syllabus": "Didática do ensino superior, planejamento de ensino, projeto pedagógico de curso, metodologias de ensino-aprendizagem, avaliação educacional e prática docente na engenharia."
+      },
+      {
+        "id": "19-M10-06",
+        "code": "EM19-1006",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - LIBRAS",
+        "ch": 80,
+        "syllabus": "Fundamentos históricos e culturais da comunidade surda, aspectos linguísticos da Língua Brasileira de Sinais (Libras), datilologia, vocabulário técnico básico e comunicação inclusiva no ambiente profissional."
+      },
+      {
+        "id": "19-M10-07",
+        "code": "EM19-1007",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - EMPREENDEDORISMO",
+        "ch": 80,
+        "syllabus": "Perfil empreendedor, identificação de oportunidades de negócio, modelagem Canvas, plano de negócios, validação de mercado, inovação tecnológica e gestão de startups de base tecnológica."
+      },
+      {
+        "id": "19-M10-08",
+        "code": "EM19-1008",
+        "period": "Módulo 10",
+        "name": "OPTATIVA - TÓPICOS ESPECIAIS EM MATERIAIS",
+        "ch": 80,
+        "syllabus": "Materiais avançados aplicados à engenharia mecânica: ligas especiais de alto desempenho, biomateriais, nanomateriais, revestimentos superficiais, seleção avançada de materiais e análise de falhas."
+      },
+      {
+        "id": "19-M10-09",
+        "code": "EM19-1009",
+        "period": "Módulo 10",
+        "name": "ESTÁGIO SUPERVISIONADO",
+        "ch": 200,
+        "syllabus": "Prática profissional supervisionada em ambiente industrial ou de engenharia mecânica, aplicando competências técnicas e gerenciais na resolução de problemas reais da profissão."
+      },
+      {
+        "id": "19-M10-10",
+        "code": "EM19-1010",
+        "period": "Módulo 10",
+        "name": "ATIVIDADES COMPLEMENTARES",
+        "ch": 100,
+        "syllabus": "Participação em eventos técnico-científicos, iniciação científica, monitoria, cursos de extensão, visitas técnicas, publicações e atividades socioculturais vinculadas à formação em Engenharia Mecânica."
+      }
+    ]
+  },
+  {
+    "id": "2025",
+    "name": "PPC Engenharia Mecânica 2025",
+    "totalHours": 3960,
+    "subtitle": "Matriz Curricular Atualizada (Módulo 1 ao Módulo 10 • 3.960h) — Faculdade SENAI Ítalo Bologna.",
+    "courses": [
+      {
+        "id": "25-M1-01",
+        "code": "EM25-101",
+        "period": "Módulo 1",
+        "name": "PRÉ-CÁLCULO",
+        "ch": 80,
+        "syllabus": "Conjuntos numéricos, operações algébricas, fatoração e polinômios. Equações e inequações reais. Estudo das funções afim, quadrática, modular, exponencial, logarítmica e trigonométrica. Matrizes e sistemas lineares introdutórios aplicados à engenharia."
+      },
+      {
+        "id": "25-M1-02",
+        "code": "EM25-102",
+        "period": "Módulo 1",
+        "name": "AMBIENTAÇÃO DIGITAL",
+        "ch": 40,
+        "syllabus": "Ferramentas digitais colaborativas e planilhas eletrônicas avançadas aplicadas à engenharia. Edição de documentos técnicos segundo normas ABNT. Segurança da informação e cultura digital na Indústria 4.0."
+      },
+      {
+        "id": "25-M1-03",
+        "code": "EM25-103",
+        "period": "Módulo 1",
+        "name": "ELETRICIDADE",
+        "ch": 80,
+        "syllabus": "Grandezas elétricas, leis de Ohm e leis de Kirchhoff. Análise de circuitos em corrente contínua e alternada monofásica e trifásica. Potência elétrica, fator de potência e instalações elétricas industriais."
+      },
+      {
+        "id": "25-M1-04",
+        "code": "EM25-104",
+        "period": "Módulo 1",
+        "name": "METROLOGIA",
+        "ch": 80,
+        "syllabus": "Vocabulário Internacional de Metrologia (VIM), SI, erros de medição, calibração e incerteza de medição. Paquímetros, micrômetros, relógios comparadores, goniômetros e calibradores. Rugosidade superficial, tolerâncias ISO e GD&T."
+      },
+      {
+        "id": "25-M1-05",
+        "code": "EM25-105",
+        "period": "Módulo 1",
+        "name": "EXPRESSÃO GRÁFICA",
+        "ch": 80,
+        "syllabus": "Desenho técnico projetivo segundo normas ABNT: projeções ortogonais (1º e 3º diedros), cortes, seções, cotagem, escalas e perspectivas. Desenho auxiliado por computador (CAD 2D) e modelagem paramétrica 3D básica."
+      },
+      {
+        "id": "25-M1-06",
+        "code": "EM25-106",
+        "period": "Módulo 1",
+        "name": "INTRODUÇÃO A ENGENHARIA",
+        "ch": 40,
+        "syllabus": "História da engenharia e atribuições profissionais do engenheiro mecânico (CONFEA/CREA). Áreas de atuação industrial, metodologia de projeto de engenharia e currículo extensionista."
+      },
+      {
+        "id": "25-M2-01",
+        "code": "EM25-201",
+        "period": "Módulo 2",
+        "name": "CÁLCULO DIFERENCIAL E INTEGRAL",
+        "ch": 80,
+        "syllabus": "Limites e continuidade de funções de uma variável real. Derivadas, regras de derivação, regra da cadeia e aplicações (taxas relacionadas, máximos e mínimos, otimização). Integral indefinida e definida e Teorema Fundamental do Cálculo. Técnicas de integração e cálculo de áreas planas e volumes de revolução."
+      },
+      {
+        "id": "25-M2-02",
+        "code": "EM25-202",
+        "period": "Módulo 2",
+        "name": "FÍSICA GERAL E EXPERIMENTAL",
+        "ch": 80,
+        "syllabus": "Cinemática escalar e vetorial em uma, duas e três dimensões. Leis de Newton, dinâmica da partícula, trabalho, energia cinética e conservação de energia. Momento linear, impulso, colisões e dinâmica rotacional. Práticas experimentais em laboratório de física."
+      },
+      {
+        "id": "25-M2-03",
+        "code": "EM25-203",
+        "period": "Módulo 2",
+        "name": "ALGORITMO DE PROGRAMAÇÃO",
+        "ch": 80,
+        "syllabus": "Lógica de programação, fluxogramas e tipos de dados. Estruturas condicionais e de repetição, funções, vetores e matrizes. Programação em Python/C++ voltada para resolução de problemas numéricos de engenharia."
+      },
+      {
+        "id": "25-M2-04",
+        "code": "EM25-204",
+        "period": "Módulo 2",
+        "name": "QUÍMICA APLICADA",
+        "ch": 40,
+        "syllabus": "Ligações químicas, estequiometria, soluções e termoquímica. Eletroquímica, pilhas galvânicas, corrosão metálica e proteção anticorrosiva. Combustíveis, lubrificantes e polímeros industriais."
+      },
+      {
+        "id": "25-M2-05",
+        "code": "EM25-205",
+        "period": "Módulo 2",
+        "name": "METODOLOGIA CIENTÍFICA",
+        "ch": 40,
+        "syllabus": "Método científico, tipos de pesquisa tecnológica e busca em bases científicas. Redação técnico-científica, elaboração de projetos de pesquisa/extensão e normalização ABNT."
+      },
+      {
+        "id": "25-M2-06",
+        "code": "EM25-206",
+        "period": "Módulo 2",
+        "name": "PROJETO E FABRICAÇÃO AUXILIADO POR COMPUTADOR",
+        "ch": 80,
+        "syllabus": "Modelagem sólida paramétrica avançada em CAD 3D, montagens mecânicas e detalhamento de conjuntos. Manufatura Auxiliada por Computador (CAM): estratégias de usinagem, trajetórias de ferramenta e pós-processamento."
+      },
+      {
+        "id": "25-M3-01",
+        "code": "EM25-301",
+        "period": "Módulo 3",
+        "name": "SEGURANÇA DO TRABALHO",
+        "ch": 80,
+        "syllabus": "Legislação trabalhista e Normas Regulamentadoras (NR-06, NR-10, NR-12 segurança em máquinas, NR-13 vasos de pressão e NR-35). Higiene ocupacional, mapas de risco, prevenção de incêndios e gestão de SST."
+      },
+      {
+        "id": "25-M3-02",
+        "code": "EM25-302",
+        "period": "Módulo 3",
+        "name": "CÁLCULO DE MÚLTIPLAS VARIÁVEIS",
+        "ch": 80,
+        "syllabus": "Funções de várias variáveis: domínio, curvas de nível, limites e derivadas parciais. Plano tangente, diferencial total, regra da cadeia, vetor gradiente e derivadas direcionais. Extremos locais e condicionados (multiplicadores de Lagrange). Integrais múltiplas (duplas e triplas) em coordenadas cartesianas, polares, cilíndricas e esféricas."
+      },
+      {
+        "id": "25-M3-03",
+        "code": "EM25-303",
+        "period": "Módulo 3",
+        "name": "PROBABILIDADE E ESTATÍSTICA",
+        "ch": 80,
+        "syllabus": "Análise exploratória de dados, medidas de posição e dispersão. Probabilidade condicional e Teorema de Bayes. Variáveis aleatórias discretas e contínuas (Binomial, Poisson, Exponencial e Normal). Estimação, intervalos de confiança, testes de hipóteses e regressão linear."
+      },
+      {
+        "id": "25-M3-04",
+        "code": "EM25-304",
+        "period": "Módulo 3",
+        "name": "MECÂNICA DOS SÓLIDOS",
+        "ch": 80,
+        "syllabus": "Estática dos corpos rígidos: equilíbrio de partículas e corpos rígidos em 2D e 3D. Forças distribuídas, centroides e momentos de inércia de área. Análise de treliças, pórticos, máquinas, diagramas de esforços internos e atrito seco."
+      },
+      {
+        "id": "25-M3-05",
+        "code": "EM25-305",
+        "period": "Módulo 3",
+        "name": "GEOMETRIA ANALÍTICA",
+        "ch": 40,
+        "syllabus": "Vetores no R2 e R3, operações vetoriais, produtos escalar, vetorial e misto. Equações da reta e do plano, posições relativas, ângulos e distâncias. Estudo das cônicas e superfícies quádricas."
+      },
+      {
+        "id": "25-M3-06",
+        "code": "EM25-306",
+        "period": "Módulo 3",
+        "name": "MECÂNICA DOS FLUIDOS",
+        "ch": 40,
+        "syllabus": "Propriedades físicas dos fluidos, estática dos fluidos e manometria. Empuxo e estabilidade de corpos flutuantes. Cinemática e análise integral: conservação da massa, equação de Bernoulli e conservação da quantidade de movimento."
+      },
+      {
+        "id": "25-M4-01",
+        "code": "EM25-401",
+        "period": "Módulo 4",
+        "name": "FENÔMENOS DE TRANSPORTE",
+        "ch": 80,
+        "syllabus": "Escoamento interno e externo de fluidos viscosos, análise dimensional e perda de carga distribuída e localizada. Transferência de calor por condução unidimensional e bidimensional. Convecção forçada e natural, radiação térmica e trocadores de calor."
+      },
+      {
+        "id": "25-M4-02",
+        "code": "EM25-402",
+        "period": "Módulo 4",
+        "name": "ACIONAMENTOS ELÉTRICOS",
+        "ch": 80,
+        "syllabus": "Motores elétricos de corrente contínua e corrente alternada (indução trifásica). Chaves de partida direta, estrela-triângulo, soft-starters e inversores de frequência. Comandos elétricos industriais, contatores e proteção de motores."
+      },
+      {
+        "id": "25-M4-03",
+        "code": "EM25-403",
+        "period": "Módulo 4",
+        "name": "MATERIAIS MECÂNICOS",
+        "ch": 40,
+        "syllabus": "Aços carbono e aços liga (classificação SAE/ABNT) e ferros fundidos. Ligas não ferrosas de alumínio, cobre e titânio. Materiais poliméricos, cerâmicos, compósitos estruturais e seleção de materiais."
+      },
+      {
+        "id": "25-M4-04",
+        "code": "EM25-404",
+        "period": "Módulo 4",
+        "name": "RESISTÊNCIA DOS MATERIAIS I",
+        "ch": 80,
+        "syllabus": "Tensão e deformação normal e de cisalhamento e Lei de Hooke. Solicitações axiais e estruturas estaticamente indeterminadas. Torção de eixos circulares. Flexão pura e simples em vigas, tensões normais e de cisalhamento na flexão."
+      },
+      {
+        "id": "25-M4-05",
+        "code": "EM25-405",
+        "period": "Módulo 4",
+        "name": "ÁLGEBRA LINEAR",
+        "ch": 80,
+        "syllabus": "Sistemas lineares, matrizes e determinantes. Espaços vetoriais, dependência linear, bases e dimensão. Transformações lineares, núcleo, imagem, autovalores, autovetores e diagonalização."
+      },
+      {
+        "id": "25-M4-06",
+        "code": "EM25-406",
+        "period": "Módulo 4",
+        "name": "PROCESSO DE DESENVOLVIMENTO DE PRODUTOS",
+        "ch": 40,
+        "syllabus": "Fases do PDP: planejamento, projeto informacional, conceitual, preliminar e detalhado. Engenharia simultânea, QFD, análise de valor e DFMA (projeto para manufatura e montagem)."
+      },
+      {
+        "id": "25-M5-01",
+        "code": "EM25-501",
+        "period": "Módulo 5",
+        "name": "INSTRUMENTAÇÃO INDUSTRIAL",
+        "ch": 80,
+        "syllabus": "Características estáticas e dinâmicas de instrumentos de medição. Sensores e transdutores industriais de temperatura, pressão, nível, vazão e deslocamento. Condicionamento de sinais (4-20 mA), protocolos industriais e CLPs."
+      },
+      {
+        "id": "25-M5-02",
+        "code": "EM25-502",
+        "period": "Módulo 5",
+        "name": "ADMINISTRAÇÃO E ECONOMIA",
+        "ch": 80,
+        "syllabus": "Fundamentos de administração organizacional e planejamento estratégico. Conceitos de microeconomia e macroeconomia. Engenharia econômica: juros compostos, VPL, TIR, Payback e análise de viabilidade de projetos."
+      },
+      {
+        "id": "25-M5-03",
+        "code": "EM25-503",
+        "period": "Módulo 5",
+        "name": "CIÊNCIAS DOS MATERIAIS",
+        "ch": 40,
+        "syllabus": "Ligação atômica e estrutura cristalina dos sólidos, defeitos cristalinos e mecanismos de endurecimento. Difusão atômica e diagramas de equilíbrio de fases (Fe-C). Curvas TTT/CCT e tratamentos térmicos e termoquímicos."
+      },
+      {
+        "id": "25-M5-04",
+        "code": "EM25-504",
+        "period": "Módulo 5",
+        "name": "CIÊNCIAS DO AMBIENTE",
+        "ch": 40,
+        "syllabus": "Sustentabilidade, legislação ambiental e avaliação de impactos ambientais (EIA/RIMA). Gestão de resíduos sólidos industriais, tratamento de efluentes, emissões atmosféricas e economia circular."
+      },
+      {
+        "id": "25-M5-05",
+        "code": "EM25-505",
+        "period": "Módulo 5",
+        "name": "RESISTÊNCIA DOS MATERIAIS II",
+        "ch": 80,
+        "syllabus": "Carregamentos combinados e transformação de tensões e deformações planas (Círculo de Mohr). Critérios de escoamento e fratura (Tresca e Von Mises). Linha elástica e deflexão de vigas. Flambagem de colunas e cargas excêntricas."
+      },
+      {
+        "id": "25-M5-06",
+        "code": "EM25-506",
+        "period": "Módulo 5",
+        "name": "GESTÃO DE PROJETOS E PROJETOS DE INOVAÇÃO",
+        "ch": 40,
+        "syllabus": "Gerenciamento de projetos (PMBOK e metodologias ágeis Scrum/Kanban), EAP, cronograma PERT/CPM, custos e riscos. Gestão da inovação tecnológica, propriedade intelectual e patentes."
+      },
+      {
+        "id": "25-M5-07",
+        "code": "EM25-507",
+        "period": "Módulo 5",
+        "name": "PROCESSOS DE FUNDIÇÃO",
+        "ch": 40,
+        "syllabus": "Solidificação de metais e ligas, contração e porosidade. Moldagem em areia, casca (shell molding), microfusão e fundição sob pressão. Dimensionamento de canais de enchimento, massalotes e inspeção de fundidos."
+      },
+      {
+        "id": "25-M6-01",
+        "code": "EM25-601",
+        "period": "Módulo 6",
+        "name": "MODELAGEM MATEMÁTICA E SIMULAÇÃO COMPUTACIONAL",
+        "ch": 80,
+        "syllabus": "Equações diferenciais ordinárias aplicadas a sistemas mecânicos, térmicos e fluidos. Transformada de Laplace e métodos numéricos computacionais. Introdução à simulação CAE (Análise por Elementos Finitos - FEA e CFD)."
+      },
+      {
+        "id": "25-M6-02",
+        "code": "EM25-602",
+        "period": "Módulo 6",
+        "name": "DINÂMICA E MECANISMOS",
+        "ch": 80,
+        "syllabus": "Cinemática e cinética de corpos rígidos no plano. Análise de mecanismos articulados (quatro barras e biela-manivela): posição, velocidade e aceleração. Síntese de cames, trens de engrenagens e balanceamento de massas rotativas."
+      },
+      {
+        "id": "25-M6-03",
+        "code": "EM25-603",
+        "period": "Módulo 6",
+        "name": "PROCESSOS DE USINAGEM",
+        "ch": 80,
+        "syllabus": "Mecânica da formação de cavacos e geometria das ferramentas de corte. Forças e potência de usinagem, desgaste, vida da ferramenta e fluidos de corte. Processos convencionais: torneamento, fresamento, furação, mandrilamento e retificação."
+      },
+      {
+        "id": "25-M6-04",
+        "code": "EM25-604",
+        "period": "Módulo 6",
+        "name": "TERMODINÂMICA",
+        "ch": 80,
+        "syllabus": "Propriedades das substâncias puras e gases ideais. Primeira Lei da Termodinâmica para sistemas fechados e volumes de controle (bocais, turbinas, compressores, trocadores). Segunda Lei da Termodinâmica, ciclo de Carnot, entropia, exergia e ciclos motores e de refrigeração."
+      },
+      {
+        "id": "25-M6-05",
+        "code": "EM25-605",
+        "period": "Módulo 6",
+        "name": "MANUFATURA ADITIVA",
+        "ch": 80,
+        "syllabus": "Princípios da manufatura aditiva (impressão 3D) e prototipagem rápida. Tecnologias FDM/FFF, SLA, SLS e DMLS/SLM (metais). Preparação de modelos STL, fatiamento, parâmetros de processo e aplicações na Indústria 4.0."
+      },
+      {
+        "id": "25-M7-01",
+        "code": "EM25-701",
+        "period": "Módulo 7",
+        "name": "PROCESSOS DE CONFORMAÇÃO MECÂNICA",
+        "ch": 40,
+        "syllabus": "Comportamento plástico dos metais a frio e a quente. Processos de laminação, forjamento livre e em matriz, extrusão e trefilação. Estampagem de chapas metálicas, cálculo de forças e defeitos."
+      },
+      {
+        "id": "25-M7-02",
+        "code": "EM25-702",
+        "period": "Módulo 7",
+        "name": "ELEMENTOS DE MÁQUINAS",
+        "ch": 80,
+        "syllabus": "Dimensionamento à fadiga de componentes mecânicos. Projeto de eixos, chavetas, acoplamentos, uniões parafusadas e molas. Seleção de rolamentos e mancais. Projeto de transmissões por correias, correntes e engrenagens."
+      },
+      {
+        "id": "25-M7-03",
+        "code": "EM25-703",
+        "period": "Módulo 7",
+        "name": "SISTEMAS FLUÍDOMECÂNICOS",
+        "ch": 80,
+        "syllabus": "Bombas centrífugas e volumétricas, curvas características, cavitação e NPSH. Ventiladores e compressores industriais. Sistemas hidráulicos e pneumáticos industriais, válvulas, atuadores e circuitos eletropneumáticos."
+      },
+      {
+        "id": "25-M7-04",
+        "code": "EM25-704",
+        "period": "Módulo 7",
+        "name": "MÁQUINAS TÉRMICAS",
+        "ch": 80,
+        "syllabus": "Motores de combustão interna alternativos (ciclos Otto e Diesel), termoquímica da combustão e emissões. Turbinas a vapor e turbinas a gás (ciclos Rankine e Brayton), caldeiras e cogeração."
+      },
+      {
+        "id": "25-M7-05",
+        "code": "EM25-705",
+        "period": "Módulo 7",
+        "name": "PROCESSOS DE SOLDAGEM",
+        "ch": 40,
+        "syllabus": "Física do arco elétrico, metalurgia da soldagem e transformações na ZTA. Processos SMAW, GMAW (MIG/MAG), GTAW (TIG), FCAW e arco submerso. Qualificação de procedimentos, defeitos e ensaios não destrutivos (END)."
+      },
+      {
+        "id": "25-M7-06",
+        "code": "EM25-706",
+        "period": "Módulo 7",
+        "name": "INSTALAÇÕES INDUSTRIAIS",
+        "ch": 80,
+        "syllabus": "Projeto de redes industriais de ar comprimido, vapor, água de resfriamento e gases. Sistemas de movimentação e elevação de cargas. Arranjo físico (layout) industrial e eficiência energética."
+      },
+      {
+        "id": "25-M8-01",
+        "code": "EM25-801",
+        "period": "Módulo 8",
+        "name": "ROBÓTICA",
+        "ch": 80,
+        "syllabus": "Arquitetura e morfologia de robôs industriais e colaborativos (cobots). Cinemática direta e inversa, matrizes de transformação homogênea e espaço de trabalho. Planejamento de trajetórias, sensores, garras e células robotizadas."
+      },
+      {
+        "id": "25-M8-02",
+        "code": "EM25-802",
+        "period": "Módulo 8",
+        "name": "GESTÃO DA MANUTENÇÃO",
+        "ch": 80,
+        "syllabus": "Políticas de manutenção: corretiva, preventiva, preditiva (vibrações, termografia, análise de óleo) e prescritiva. TPM, RCM e análise de falhas (FMEA). Planejamento e controle da manutenção (PCM), KPIs (MTBF, MTTR, OEE) e gestão de ativos."
+      },
+      {
+        "id": "25-M8-03",
+        "code": "EM25-803",
+        "period": "Módulo 8",
+        "name": "CALDEIRAS, VASOS DE PRESSÃO E TUBULAÇÕES",
+        "ch": 80,
+        "syllabus": "Caldeiras geradoras de vapor, eficiência térmica e segurança operacional. Projeto mecânico de vasos de pressão segundo código ASME Seção VIII Div. 1. Tubulações industriais: materiais, schedules, acessórios, análise de tensões e norma NR-13."
+      },
+      {
+        "id": "25-M8-04",
+        "code": "EM25-804",
+        "period": "Módulo 8",
+        "name": "PLANEJAMENTO E CONTROLE DA PRODUÇÃO",
+        "ch": 80,
+        "syllabus": "Sistemas produtivos, previsão de demanda e planejamento mestre (MPS). MRP, MRP II, ERP e gestão de estoques. Sequenciamento de operações, Lean Manufacturing, JIT, Kanban e teoria das restrições (TOC)."
+      },
+      {
+        "id": "25-M8-05",
+        "code": "EM25-805",
+        "period": "Módulo 8",
+        "name": "ESTRUTURAS METÁLICAS",
+        "ch": 80,
+        "syllabus": "Perfis estruturais de aço, ações e combinações de carregamento (ABNT NBR 8800). Dimensionamento de barras tracionadas, comprimidas (flambagem) e fletidas (vigas). Ligações parafusadas e soldadas, galpões industriais e pontes rolantes."
+      },
+      {
+        "id": "25-M9-01",
+        "code": "EM25-901",
+        "period": "Módulo 9",
+        "name": "COMANDO NUMÉRICO COMPUTADORIZADO",
+        "ch": 80,
+        "syllabus": "Tecnologia das máquinas-ferramenta CNC (tornos e centros de usinagem), eixos coordenados e pontos zero. Programação manual ISO (códigos G e M), ciclos fixos, subprogramas e compensação de ferramentas. Simulação e operação CNC."
+      },
+      {
+        "id": "25-M9-02",
+        "code": "EM25-902",
+        "period": "Módulo 9",
+        "name": "SISTEMAS DE GESTÃO DA QUALIDADE",
+        "ch": 40,
+        "syllabus": "Gestão da Qualidade Total (TQM) e requisitos da norma ABNT NBR ISO 9001. Controle Estatístico de Processo (CEP) e capacidade de processo (Cp/Cpk). FMEA, MASP/PDCA, auditorias e certificação."
+      },
+      {
+        "id": "25-M9-03",
+        "code": "EM25-903",
+        "period": "Módulo 9",
+        "name": "VIBRAÇÕES MECÂNICAS",
+        "ch": 80,
+        "syllabus": "Sistemas vibratórios de um grau de liberdade: vibração livre, forçada harmônica e amortecimento viscoso. Ressonância, desbalanceamento rotativo e isolamento de vibração. Sistemas com múltiplos graus de liberdade, frequências naturais e modos de vibrar."
+      },
+      {
+        "id": "25-M9-04",
+        "code": "EM25-904",
+        "period": "Módulo 9",
+        "name": "PROJETO FINAL DE CURSO I",
+        "ch": 40,
+        "syllabus": "Concepção e estruturação do Trabalho de Conclusão de Curso (TCC): delimitação do tema, problematização, revisão da literatura e metodologia."
+      },
+      {
+        "id": "25-M9-05",
+        "code": "EM25-905",
+        "period": "Módulo 9",
+        "name": "REFRIGERAÇÃO E CLIMATIZAÇÃO",
+        "ch": 80,
+        "syllabus": "Termodinâmica da refrigeração, ciclos de compressão a vapor e fluidos refrigerantes ecológicos. Seleção de compressores, condensadores, evaporadores e dispositivos de expansão. Psicrometria do ar úmido, cálculo de carga térmica e sistemas HVAC-R."
+      },
+      {
+        "id": "25-M9-06",
+        "code": "EM25-906",
+        "period": "Módulo 9",
+        "name": "RELAÇÕES HUMANAS NO TRABALHO",
+        "ch": 40,
+        "syllabus": "Dinâmica das relações interpessoais nas organizações, liderança e inteligência emocional. Comunicação assertiva, diversidade, direitos humanos e cultura organizacional."
+      },
+      {
+        "id": "25-M9-07",
+        "code": "EM25-907",
+        "period": "Módulo 9",
+        "name": "ÉTICA E LEGISLAÇÃO",
+        "ch": 40,
+        "syllabus": "Ética profissional e responsabilidade social do engenheiro. Regulamentação profissional (Lei 5.194/66, CONFEA/CREA, ART) e noções de direito trabalhista, ambiental e propriedade industrial."
+      },
+      {
+        "id": "25-M10-01",
+        "code": "EM25-1001",
+        "period": "Módulo 10",
+        "name": "PROJETO FINAL DE CURSO II",
+        "ch": 40,
+        "syllabus": "Execução experimental, numérica ou projetual do TCC, análise de resultados, redação final e defesa oral perante banca avaliadora."
+      },
+      {
+        "id": "25-M10-02",
+        "code": "EM25-1002",
+        "period": "Módulo 10",
+        "name": "LIBRAS - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Fundamentos da Língua Brasileira de Sinais (Libras), cultura surda, gramática básica, datilologia e comunicação inclusiva no ambiente acadêmico e profissional."
+      },
+      {
+        "id": "25-M10-03",
+        "code": "EM25-1003",
+        "period": "Módulo 10",
+        "name": "EDUCAÇÃO EM DIREITOS HUMANOS - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Fundamentos históricos e filosóficos dos Direitos Humanos, cidadania, diversidade, inclusão social e responsabilidade ética na atuação profissional."
+      },
+      {
+        "id": "25-M10-04",
+        "code": "EM25-1004",
+        "period": "Módulo 10",
+        "name": "EDUCAÇÃO DAS RELAÇÕES ÉTNICO-RACIAIS, CULTURA AFRO-BRASILEIRA E POVOS ORIGINÁRIOS - OPTATIVA",
+        "ch": 40,
+        "syllabus": "História e cultura afro-brasileira, africana e dos povos indígenas, relações étnico-raciais no Brasil, equidade e diversidade nas organizações."
+      },
+      {
+        "id": "25-M10-05",
+        "code": "EM25-1005",
+        "period": "Módulo 10",
+        "name": "METROLOGIA DE PRECISÃO - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Medição por coordenadas (MMC), sistemas ópticos e laser tracker, análise avançada de GD&T, rugosidade 3D e incerteza de medição aplicada à manufatura de alta precisão."
+      },
+      {
+        "id": "25-M10-06",
+        "code": "EM25-1006",
+        "period": "Módulo 10",
+        "name": "METODOLOGIAS ATIVAS DE ENSINO NA ENGENHARIA - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Aprendizagem Baseada em Problemas (PBL), Aprendizagem Baseada em Projetos (PjBL), sala de aula invertida, ensino híbrido e inovação pedagógica na formação em engenharia."
+      },
+      {
+        "id": "25-M10-07",
+        "code": "EM25-1007",
+        "period": "Módulo 10",
+        "name": "INTRODUÇÃO À TECNOLOGIA AUTOMOTIVA - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Sistemas veiculares: trem de força, transmissão, suspensão, direção, freios, eletrônica embarcada, aerodinâmica veicular e tendências de mobilidade elétrica e híbrida."
+      },
+      {
+        "id": "25-M10-08",
+        "code": "EM25-1008",
+        "period": "Módulo 10",
+        "name": "ACÚSTICA BÁSICA - OPTATIVA",
+        "ch": 40,
+        "syllabus": "Fundamentos de ondas sonoras, níveis de pressão e potência sonora (decibéis), psicoacústica, isolamento e absorção acústica e controle de ruído industrial."
+      },
+      {
+        "id": "25-M10-09",
+        "code": "EM25-1009",
+        "period": "Módulo 10",
+        "name": "ESTÁGIO SUPERVISIONADO",
+        "ch": 160,
+        "syllabus": "Atividades práticas supervisionadas em empresas industriais, escritórios de engenharia ou laboratórios tecnológicos para consolidação das competências profissionais."
+      },
+      {
+        "id": "25-M10-10",
+        "code": "EM25-1010",
+        "period": "Módulo 10",
+        "name": "ATIVIDADES COMPLEMENTARES",
+        "ch": 80,
+        "syllabus": "Participação em eventos técnico-científicos, iniciação científica, monitoria, cursos de extensão, visitas técnicas e projetos sociais."
+      }
+    ]
+  }
+]
